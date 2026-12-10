@@ -2,24 +2,496 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LENN 가계부</title>
-<meta name="description" content="쓰기 쉽고 보기 좋은 가계부, LENN 가계부">
+<meta name="description" content="쓰기 쉽고 보기 좋은 가계부. 문자 한 번 붙여 넣으면 기록 끝, 카드 실적과 예산까지 한눈에.">
+<meta property="og:title" content="LENN 가계부">
+<meta property="og:description" content="쓰기 쉽고 보기 좋은 가계부. 내 정보는 내 휴대폰에.">
 <style>
-  :root { color-scheme: light dark; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
-    background: #f6f7f9; color: #1c1d21; }
-  @media (prefers-color-scheme: dark) { body { background: #111214; color: #eceef2; } }
-  main { text-align: center; padding: 32px; }
-  h1 { font-size: 2.2rem; margin: 0 0 12px; letter-spacing: -0.02em; }
-  p { margin: 0; opacity: 0.7; line-height: 1.6; }
+/* ---------- base ---------- */
+:root {
+  --ink: #191F28; --ink2: #4E5968; --ink3: #8B95A1; --line: #E5E8EB;
+  --bg: #FFFFFF; --soft: #F5F6F8; --brand: #1B64DA;
+  --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg); overflow-x: hidden;
+  -webkit-font-smoothing: antialiased; word-break: keep-all; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- nav ---------- */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 50; height: 52px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 max(20px, env(safe-area-inset-left)); background: rgba(255,255,255,0.72);
+  backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,0.06); }
+.nav b { font-size: 17px; letter-spacing: -0.02em; }
+.nav nav { display: flex; gap: 22px; font-size: 14px; color: var(--ink2); }
+.nav nav a:hover { color: var(--ink); }
+.nav { transition: background .3s, color .3s, border-color .3s; }
+.nav.dark { background: rgba(14,17,22,0.72); color: #fff; border-bottom-color: rgba(255,255,255,0.08); }
+.nav.dark nav { color: #A3ADBB; } .nav.dark nav a:hover { color: #fff; }
+
+/* ---------- shared section text ---------- */
+.eyebrow { font-size: 17px; font-weight: 600; color: var(--brand); margin-bottom: 12px; }
+.title { font-size: clamp(36px, 6vw, 72px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.12; }
+.lead { font-size: clamp(17px, 2vw, 22px); color: var(--ink2); line-height: 1.6; margin-top: 18px; }
+.center { text-align: center; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* reveal on scroll */
+.rv { opacity: 0; transform: translateY(40px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+.rv.in { opacity: 1; transform: none; }
+.rv.d1 { transition-delay: .12s; } .rv.d2 { transition-delay: .24s; } .rv.d3 { transition-delay: .36s; }
+
+/* ---------- phone mockup ---------- */
+.phone { --w: 300px; width: var(--w); aspect-ratio: 9 / 19.5; border-radius: calc(var(--w) * .16); padding: calc(var(--w) * .035);
+  background: #1d1f23; box-shadow: 0 0 0 2px #3a3d42 inset, 0 40px 80px -20px rgba(0,0,0,.35), 0 20px 40px -20px rgba(0,0,0,.25);
+  position: relative; flex: none; }
+.phone::before { content: ""; position: absolute; top: calc(var(--w) * .06); left: 50%; transform: translateX(-50%);
+  width: 30%; height: calc(var(--w) * .085); background: #000; border-radius: 999px; z-index: 3; }
+.screen { position: relative; width: 100%; height: 100%; border-radius: calc(var(--w) * .13); overflow: hidden; background: #fff; }
+.screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.layer { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
+.layer.on { opacity: 1; }
+
+/* fake app UI (placeholder until real screenshots) */
+.ui { text-align: left; --a: #1B64DA; --bg: #fff; --alt: #F7F8FA; --tx: #191F28; position: absolute; inset: 0; background: var(--bg); color: var(--tx);
+  font-size: calc(var(--w) * .043); padding: calc(var(--w) * .2) calc(var(--w) * .06) 0; display: flex; flex-direction: column; gap: calc(var(--w) * .035); transition: background .6s, color .6s; }
+.ui .sm { font-size: .78em; opacity: .55; }
+.ui .big { font-size: 1.9em; font-weight: 700; letter-spacing: -0.03em; }
+.ui .card { background: var(--alt); border-radius: 14px; padding: .8em .9em; transition: background .6s; }
+.ui .row { display: flex; align-items: center; gap: .6em; padding: .45em 0; }
+.ui .row .dot { width: 1.9em; height: 1.9em; border-radius: 50%; background: color-mix(in srgb, var(--a) 18%, transparent); flex: none; position: relative; }
+.ui .row .dot::after { content: ""; position: absolute; inset: 30%; border-radius: 50%; background: var(--a); opacity: .85; }
+.ui .row .grow { flex: 1; } .ui .row .amt { font-weight: 600; } .ui .plus { color: var(--a); }
+.ui .bars { display: flex; align-items: flex-end; gap: 6%; height: 4.5em; }
+.ui .bars i { flex: 1; background: var(--a); opacity: .25; border-radius: 4px 4px 2px 2px; }
+.ui .bars i.hi { opacity: 1; }
+.ui .tabbar { margin-top: auto; display: flex; justify-content: space-around; padding: .9em 0 1.6em; border-top: 1px solid color-mix(in srgb, var(--tx) 8%, transparent); }
+.ui .tabbar i { width: 1.3em; height: 1.3em; border-radius: 6px; background: var(--tx); opacity: .18; }
+.ui .tabbar i:first-child { background: var(--a); opacity: 1; }
+.ui .btn { background: var(--a); color: #fff; text-align: center; border-radius: 12px; padding: .75em; font-weight: 600; }
+.ui .banner { background: var(--tx); color: var(--bg); border-radius: 14px; padding: .8em .9em; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+.ui .chip { display: inline-block; font-size: .7em; padding: .15em .6em; border-radius: 99px; background: color-mix(in srgb, var(--a) 15%, transparent); color: var(--a); font-weight: 600; margin-left: .3em; vertical-align: middle; }
+
+/* ---------- 1. hero ---------- */
+.hero { height: 230vh; position: relative; }
+.hero .stick { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 18vh; }
+.hero .head { text-align: center; will-change: transform, opacity; padding: 0 20px; }
+.hero h1 { font-size: clamp(48px, 9vw, 120px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02; }
+.hero h1 .g { background: linear-gradient(90deg, #1B64DA, #6A5CF0 45%, #F2789A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .lead { margin-top: 22px; }
+.hero .phone { position: absolute; left: 50%; top: 100vh; --w: min(320px, 72vw, 34vh); will-change: transform; }
+.scroll-hint { transition: opacity .3s; position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font-size: 13px; color: var(--ink3); white-space: nowrap; }
+
+/* ---------- 2. story (sticky phone + steps) ---------- */
+.story { height: 340vh; position: relative; background: var(--soft); }
+.story .stick { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; max-width: 1120px; margin: 0 auto; padding: 52px 24px 0; }
+.story .phone { justify-self: center; --w: min(310px, 70vw, 36vh); }
+.steps { position: relative; min-height: 260px; }
+.step { position: absolute; inset: 0 0 auto 0; opacity: 0; transform: translateY(24px); transition: opacity .5s, transform .5s; }
+.step.on { opacity: 1; transform: none; }
+.step h3 { font-size: clamp(30px, 4vw, 48px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+.step p { font-size: 19px; color: var(--ink2); line-height: 1.65; margin-top: 16px; }
+.dots { display: flex; gap: 8px; margin-bottom: 28px; }
+.dots i { width: 8px; height: 8px; border-radius: 99px; background: #C9CED6; transition: width .4s, background .4s; }
+.dots i.on { width: 28px; background: var(--brand); }
+
+/* ---------- 3. card ---------- */
+.cardsec { padding: 160px 0; }
+.cardgrid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; margin-top: 64px; }
+.cc { aspect-ratio: 1.586; border-radius: 22px; padding: 26px; color: #fff; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #2b3445, #11151c); box-shadow: 0 30px 60px -20px rgba(17,21,28,.5); }
+.cc::after { content: ""; position: absolute; width: 70%; aspect-ratio: 1; right: -20%; top: -40%; border-radius: 50%; background: radial-gradient(circle, rgba(106,92,240,.55), transparent 65%); }
+.cc .chipx { width: 44px; height: 32px; border-radius: 6px; background: linear-gradient(135deg, #e8d18f, #b8994a); margin-top: 34px; }
+.cc .nm { position: absolute; left: 26px; bottom: 24px; font-size: 15px; opacity: .8; letter-spacing: .08em; }
+.stats3 { display: grid; gap: 28px; }
+.stat .k { font-size: 15px; color: var(--ink3); }
+.stat .v { font-size: clamp(34px, 4.5vw, 54px); font-weight: 700; letter-spacing: -0.03em; margin-top: 4px; }
+.stat .bar { height: 10px; border-radius: 99px; background: var(--soft); margin-top: 12px; overflow: hidden; }
+.stat .bar b { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #1B64DA, #6A5CF0); transition: width 1.6s cubic-bezier(.2,.7,.2,1) .2s; }
+.in .stat .bar b { width: var(--to); }
+
+/* ---------- 4. budget & stats ---------- */
+.statsec { padding: 160px 0; background: #0E1116; color: #fff; }
+.statsec .lead { color: #A3ADBB; }
+.statsec .eyebrow { color: #7FA8FF; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 64px; }
+.tile { background: #181C24; border-radius: 28px; padding: 32px; min-height: 360px; display: flex; flex-direction: column; }
+.tile h3 { font-size: 24px; letter-spacing: -0.02em; }
+.tile p { color: #A3ADBB; margin-top: 8px; line-height: 1.6; }
+.budget { margin-top: auto; display: grid; gap: 16px; padding-top: 28px; }
+.budget .l { display: flex; justify-content: space-between; font-size: 14px; color: #C9D1DC; margin-bottom: 6px; }
+.budget .m { height: 10px; background: #262C37; border-radius: 99px; overflow: hidden; }
+.budget .m b { display: block; height: 100%; width: 0; border-radius: 99px; transition: width 1.4s cubic-bezier(.2,.7,.2,1); }
+.tile.in .budget .m b { width: var(--to); }
+.sankey { margin-top: auto; padding-top: 20px; width: 100%; }
+.sankey path { fill: none; stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 1.8s cubic-bezier(.2,.7,.2,1); }
+.tile.in .sankey path { stroke-dashoffset: 0; }
+.sankey text { fill: #C9D1DC; font-size: 12px; font-family: var(--font); }
+
+/* ---------- 5. sharing ---------- */
+.share { height: 220vh; position: relative; }
+.share .stick { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; padding-top: 52px; }
+.pair { display: flex; gap: 28px; margin-top: 36px; }
+.pair .phone { --w: min(240px, 40vw, 24vh); will-change: transform; }
+.share .title { font-size: clamp(32px, 5vw, 60px); }
+
+/* ---------- 6. themes ---------- */
+.themes { height: 680vh; position: relative; }
+.themes .stick { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px;
+  padding: 52px max(24px, calc((100vw - 1120px) / 2)) 0; transition: background-color .6s, color .6s; overflow: hidden; }
+.themes .phone { justify-self: center; --w: min(310px, 70vw, 36vh); }
+.tname { font-size: clamp(44px, 7vw, 96px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; margin-top: 18px; transition: color .6s; }
+.tcount { font-size: 17px; opacity: .6; margin-top: 14px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; max-width: 240px; }
+.swatches i { width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 2px 6px rgba(0,0,0,.15); transition: transform .3s; }
+.swatches i.on { transform: scale(1.35); }
+
+/* ---------- 7. privacy ---------- */
+.priv { padding: 160px 0; background: var(--soft); }
+.pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 64px; }
+.pcard { background: #fff; border-radius: 28px; padding: 32px; }
+.pcard .ic { width: 48px; height: 48px; border-radius: 14px; background: #E8F0FE; display: grid; place-items: center; margin-bottom: 22px; }
+.pcard h3 { font-size: 21px; letter-spacing: -0.02em; }
+.pcard p { color: var(--ink2); margin-top: 10px; line-height: 1.65; }
+
+/* ---------- 8. cta ---------- */
+.cta { padding: 180px 0 120px; text-align: center; }
+.cta .badge { display: inline-flex; align-items: center; gap: 10px; margin-top: 40px; padding: 16px 28px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 600; font-size: 17px; }
+footer { border-top: 1px solid var(--line); padding: 28px 24px 40px; font-size: 13px; color: var(--ink3); }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 0; }
+footer nav { display: flex; gap: 20px; }
+
+/* ---------- mobile ---------- */
+@media (max-width: 820px) {
+  .nav nav { gap: 16px; font-size: 13px; }
+  .story .stick, .themes .stick { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 18px; align-content: start; padding-top: 76px; text-align: center; }
+  .story .phone, .themes .phone { --w: min(220px, 52vw, 30vh); grid-row: 2; align-self: start; }
+  .swatches { max-width: 240px; }
+  .steps { min-height: 190px; }
+  .step p { font-size: 16px; margin-top: 10px; }
+  .dots { justify-content: center; margin-bottom: 16px; }
+  .swatches { justify-content: center; margin: 18px auto 0; }
+  .tname { margin-top: 6px; } .tcount { margin-top: 6px; }
+  .cardgrid, .tiles, .pgrid { grid-template-columns: 1fr; gap: 28px; }
+  .cardsec, .statsec, .priv { padding: 110px 0; }
+  .pair { gap: 14px; }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .rv, .step, .layer { transition: none !important; }
+  .rv { opacity: 1; transform: none; }
+}
 </style>
 </head>
 <body>
-<main>
-  <h1>LENN 가계부</h1>
-  <p>쓰기 쉽고 보기 좋은 가계부를 준비하고 있어요.<br>곧 만나요.</p>
-</main>
+
+<header class="nav">
+  <b>LENN 가계부</b>
+  <nav><a href="#features">기능</a><a href="#design">디자인</a><a href="/support/">도움말</a></nav>
+</header>
+
+<!-- 1. HERO -->
+<section class="hero" data-scrub="hero">
+  <div class="stick">
+    <div class="head">
+      <h1>돈 흐름이<br><span class="g">한눈에.</span></h1>
+      <p class="lead">쓰기 쉽고 보기 좋은 가계부, LENN 가계부.</p>
+    </div>
+    <div class="phone" id="heroPhone">
+      <div class="screen" data-shot="home"></div>
+    </div>
+    <div class="scroll-hint" id="hint">아래로 스크롤해 보세요</div>
+  </div>
+</section>
+
+<!-- 2. QUICK INPUT -->
+<section class="story" id="features" data-scrub="story">
+  <div class="stick">
+    <div>
+      <div class="eyebrow">빠른 입력</div>
+      <div class="dots"><i class="on"></i><i></i><i></i></div>
+      <div class="steps">
+        <div class="step on"><h3>결제 문자,<br>붙여 넣으면 끝.</h3><p>카드 결제 문자를 복사하고 앱을 열면 금액, 날짜, 가게를 알아서 채워요. 확인만 누르면 기록이 끝나요.</p></div>
+        <div class="step"><h3>영수증은<br>사진 한 장으로.</h3><p>영수증을 찍으면 금액을 읽어서 넣어 줘요. 글자 읽기는 휴대폰 안에서만 처리해요.</p></div>
+        <div class="step"><h3>매달 나가는 돈은<br>한 번만 적어요.</h3><p>월세, 구독료, 용돈처럼 반복되는 내역은 날짜에 맞춰 알아서 들어가요. 자주 쓰는 내역은 즐겨찾기로 한 번에.</p></div>
+      </div>
+    </div>
+    <div class="phone">
+      <div class="screen">
+        <div class="layer on" data-shot="sms"></div>
+        <div class="layer" data-shot="receipt"></div>
+        <div class="layer" data-shot="recurring"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. CARDS -->
+<section class="cardsec">
+  <div class="wrap">
+    <div class="center rv">
+      <div class="eyebrow">카드</div>
+      <h2 class="title">실적도, 결제일도<br>신경 끄세요.</h2>
+      <p class="lead">카드마다 이번 달 실적이 얼마나 찼는지, 다음 결제일에 얼마가 나가는지 알려 줘요.</p>
+    </div>
+    <div class="cardgrid">
+      <div class="cc rv d1"><div style="font-weight:700;font-size:18px;position:relative;z-index:1">LENN</div><div class="chipx"></div><div class="nm">MY CARD</div></div>
+      <div class="stats3 rv d2">
+        <div class="stat"><div class="k">이번 달 실적</div><div class="v num"><span data-count="82">0</span>%</div><div class="bar"><b style="--to:82%"></b></div></div>
+        <div class="stat"><div class="k">다음 결제일 · 14일</div><div class="v num"><span data-count="482300" data-sep>0</span>원</div></div>
+        <div class="stat"><div class="k">혜택 받으려면</div><div class="v num"><span data-count="54000" data-sep>0</span>원 더</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. BUDGET & STATS -->
+<section class="statsec" id="dark">
+  <div class="wrap">
+    <div class="center rv">
+      <div class="eyebrow">예산과 통계</div>
+      <h2 class="title">어디에 얼마나,<br>바로 보여요.</h2>
+      <p class="lead">분류별 예산으로 남은 돈을 확인하고, 들어온 돈이 어디로 흘러갔는지 한 장으로 봐요.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile rv d1">
+        <h3>분류별 예산</h3>
+        <p>이번 달 얼마나 남았는지 한눈에.</p>
+        <div class="budget">
+          <div><div class="l"><span>식비</span><span class="num">72%</span></div><div class="m"><b style="--to:72%;background:#4C8DFF"></b></div></div>
+          <div><div class="l"><span>교통</span><span class="num">45%</span></div><div class="m"><b style="--to:45%;background:#36C2A8"></b></div></div>
+          <div><div class="l"><span>쇼핑</span><span class="num">91%</span></div><div class="m"><b style="--to:91%;background:#FF8A5B"></b></div></div>
+          <div><div class="l"><span>문화</span><span class="num">30%</span></div><div class="m"><b style="--to:30%;background:#A98BFF"></b></div></div>
+        </div>
+      </div>
+      <div class="tile rv d2">
+        <h3>돈의 흐름</h3>
+        <p>수입이 어디로 나갔는지 흐름으로.</p>
+        <svg class="sankey" viewBox="0 0 400 200" aria-hidden="true">
+          <path d="M70 40 C200 40, 200 30, 330 30" stroke="#4C8DFF" stroke-width="34" opacity=".85"/>
+          <path d="M70 78 C200 78, 200 82, 330 82" stroke="#36C2A8" stroke-width="26" opacity=".85"/>
+          <path d="M70 112 C200 112, 200 126, 330 126" stroke="#FF8A5B" stroke-width="22" opacity=".85"/>
+          <path d="M70 148 C200 148, 200 168, 330 168" stroke="#A98BFF" stroke-width="30" opacity=".85"/>
+          <rect x="56" y="22" width="14" height="148" rx="4" fill="#E7ECF3"/>
+          <text x="0" y="100">월급</text>
+          <text x="340" y="34">저축</text><text x="340" y="86">고정비</text><text x="340" y="130">식비</text><text x="340" y="172">생활</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. SHARING -->
+<section class="share" data-scrub="share">
+  <div class="stick">
+    <div class="center wrap">
+      <div class="eyebrow">함께 쓰기</div>
+      <h2 class="title">둘이 써도<br>하나의 가계부.</h2>
+      <p class="lead">초대 코드 하나면 배우자와 같은 가계부를 함께 써요. 누가 쓴 내역인지도 표시돼요.</p>
+    </div>
+    <div class="pair">
+      <div class="phone" id="shareL"><div class="screen" data-shot="shareA"></div></div>
+      <div class="phone" id="shareR"><div class="screen" data-shot="shareB"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. THEMES -->
+<section class="themes" id="design" data-scrub="themes">
+  <div class="stick" id="themeStage">
+    <div>
+      <div class="eyebrow" id="themeEyebrow">디자인</div>
+      <h2 class="title" style="font-size:clamp(28px,3.6vw,44px)">내 취향대로,<br>가계부를 갈아입혀요.</h2>
+      <div class="tname" id="themeName">기본</div>
+      <div class="tcount num" id="themeCount">1 / 16</div>
+      <div class="swatches" id="swatches"></div>
+    </div>
+    <div class="phone"><div class="screen" id="themeScreen" data-shot="home"></div></div>
+  </div>
+</section>
+
+<!-- 7. PRIVACY -->
+<section class="priv">
+  <div class="wrap">
+    <div class="center rv">
+      <div class="eyebrow">개인정보</div>
+      <h2 class="title">내 정보는<br>내 휴대폰에.</h2>
+      <p class="lead">가계부는 가장 사적인 기록이니까요.</p>
+    </div>
+    <div class="pgrid">
+      <div class="pcard rv d1">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B64DA" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+        <h3>기본은 휴대폰 안에</h3><p>로그인하지 않으면 가계부는 휴대폰 밖으로 나가지 않아요.</p>
+      </div>
+      <div class="pcard rv d2">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B64DA" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>광고도 추적도 없어요</h3><p>광고를 보여 주지 않고, 내 기록으로 나를 추적하지 않아요.</p>
+      </div>
+      <div class="pcard rv d3">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B64DA" stroke-width="2" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h10"/></svg></div>
+        <h3>원할 때 언제든 지워요</h3><p>계정을 삭제하면 서버에 있는 내 정보가 모두 지워져요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CTA -->
+<section class="cta">
+  <div class="wrap rv">
+    <h2 class="title">곧 만나요.</h2>
+    <p class="lead">App Store와 Google Play에 출시를 준비하고 있어요.</p>
+    <div class="badge">출시 준비 중</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© LENN</span>
+    <nav><a href="/privacy/">개인정보처리방침</a><a href="/support/">도움말·문의</a></nav>
+  </div>
+</footer>
+
+<script>
+/* ---------- themes from the app (src/design/systems): name, accent, bg, surfaceAlt, text ---------- */
+const THEMES = [
+  ['기본', '#1B64DA', '#FFFFFF', '#F7F8FA', '#191F28'],
+  ['클래식', '#2F6F5E', '#F4F5F7', '#FFFFFF', '#16181D'],
+  ['미드나잇', '#5E6AD2', '#000000', '#16171B', '#ECEDF2'],
+  ['파스텔 다이어리', '#D45E8C', '#FFF8F3', '#FFF1F4', '#4A3B42'],
+  ['글래스', '#3366F0', '#E8EEFF', '#FFFFFF', '#14162B'],
+  ['클레이', '#6157F0', '#EEF0FB', '#FFFFFF', '#2A2D4A'],
+  ['코지', '#E06A12', '#FFF9E8', '#FFF4D6', '#3D3326'],
+  ['홀로그램', '#0094C8', '#E9F3FA', '#FFFFFF', '#0A1A2E'],
+  ['러블리', '#FF4F8B', '#FFEFF4', '#FFFFFF', '#4A1D2E'],
+  ['말랑', '#D04F74', '#FFF7EC', '#FFF0E6', '#4B3A2F'],
+  ['서책', '#A8322A', '#EFE4CC', '#EADDC2', '#2A2017'],
+  ['웜 뉴트럴', '#B0533A', '#F6F1EA', '#FFFFFF', '#2B2520'],
+  ['익스프레시브', '#5D45E8', '#FBF8FF', '#E7E0F5', '#1C1A24'],
+  ['벚꽃', '#F2789A', '#FFF6F8', '#FFF0F3', '#3B2A30'],
+  ['크리스마스', '#C1272D', '#F6F1E7', '#FFFFFF', '#1E2B22'],
+  ['설날', '#C8322B', '#FBF5EA', '#F6EDDC', '#2C1F1A'],
+];
+
+/* ---------- placeholder screens: replace a [data-shot] with <img> when screenshots arrive ---------- */
+const row = (name, sub, amt, plus) => `<div class="row"><span class="dot"></span><span class="grow">${name}<br><span class="sm">${sub}</span></span><span class="amt num ${plus ? 'plus' : ''}">${amt}</span></div>`;
+const tabs = '<div class="tabbar"><i></i><i></i><i></i><i></i><i></i></div>';
+const SHOTS = {
+  home: () => `<div class="ui">
+    <div class="sm">12월 지출</div><div class="big num">1,284,500원</div>
+    <div class="sm">지난달보다 82,000원 덜 썼어요</div>
+    <div class="card"><div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:30%"></i><i style="height:80%"></i><i style="height:55%"></i><i class="hi" style="height:95%"></i><i style="height:45%"></i></div></div>
+    <div>${row('동네 카페', '식비 · 오늘', '-4,800')}${row('마트 장보기', '식비 · 어제', '-52,300')}${row('월급', '수입 · 12월 10일', '+3,200,000', 1)}${row('영상 구독', '문화 · 반복', '-13,500')}</div>${tabs}</div>`,
+  sms: () => `<div class="ui">
+    <div class="banner"><b>복사한 결제 문자가 있어요</b><br><span style="opacity:.7;font-size:.85em">○○카드 승인 12,000원 동네 식당</span></div>
+    <div class="card"><div class="sm">금액</div><div class="big num">12,000원</div></div>
+    <div class="card">${row('동네 식당', '식비 › 외식', '오늘 12:41')}</div>
+    <div class="btn">저장</div>${tabs}</div>`,
+  receipt: () => `<div class="ui" style="--bg:#16181c;--tx:#fff;--alt:#22252b">
+    <div class="sm">영수증 찍기</div>
+    <div class="card" style="background:#fff;color:#222;margin:0 8%;padding:1.2em;transform:rotate(-2deg);font-size:.85em;line-height:1.9">
+      <b>동네 마트</b><br>우유 ........ 2,980<br>계란 ........ 6,480<br>사과 ........ 9,900<br>──────────<br><b>합계 ...... 19,360</b></div>
+    <div class="btn">19,360원 입력하기</div>${tabs}</div>`,
+  recurring: () => `<div class="ui">
+    <div class="big" style="font-size:1.4em">반복 내역</div>
+    <div class="card">${row('월세', '매달 25일', '-650,000')}${row('영상 구독', '매달 3일', '-13,500')}${row('부모님 용돈', '매달 1일', '-300,000')}${row('월급', '매달 10일', '+3,200,000', 1)}</div>
+    <div class="sm">날짜가 되면 알아서 들어가요</div>${tabs}</div>`,
+  shareA: () => `<div class="ui">
+    <div class="sm">우리집 가계부</div><div class="big num" style="font-size:1.5em">2,140,000원</div>
+    <div>${row('장보기 <span class="chip">나</span>', '식비', '-52,300')}${row('주유 <span class="chip">배우자</span>', '교통', '-70,000')}${row('외식 <span class="chip">나</span>', '식비', '-38,000')}</div>${tabs}</div>`,
+  shareB: () => `<div class="ui" style="--a:#D45E8C">
+    <div class="sm">우리집 가계부</div><div class="big num" style="font-size:1.5em">2,140,000원</div>
+    <div>${row('장보기 <span class="chip">배우자</span>', '식비', '-52,300')}${row('주유 <span class="chip">나</span>', '교통', '-70,000')}${row('외식 <span class="chip">배우자</span>', '식비', '-38,000')}</div>${tabs}</div>`,
+};
+document.querySelectorAll('[data-shot]').forEach((el) => {
+  if (!el.children.length && SHOTS[el.dataset.shot]) el.innerHTML = SHOTS[el.dataset.shot]();
+});
+
+/* ---------- reveal ---------- */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt = (n) => n.toLocaleString('ko-KR');
+function countUp(el) {
+  const to = +el.dataset.count, sep = el.hasAttribute('data-sep');
+  if (reduce) { el.textContent = sep ? fmt(to) : to; return; }
+  const t0 = performance.now(), dur = 1400;
+  const tick = (t) => {
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3), v = Math.round(to * e);
+    el.textContent = sep ? fmt(v) : v;
+    if (k < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(countUp);
+  io.unobserve(e.target);
+}), { threshold: 0.25 });
+document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+
+/* ---------- theme swatches ---------- */
+const sw = document.getElementById('swatches');
+THEMES.forEach(([, a]) => { const i = document.createElement('i'); i.style.background = a; sw.appendChild(i); });
+
+/* ---------- scroll-scrubbed sections ---------- */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const progress = (sec) => { const r = sec.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
+const S = Object.fromEntries([...document.querySelectorAll('[data-scrub]')].map((s) => [s.dataset.scrub, s]));
+const nav = document.querySelector('.nav'), hint = document.getElementById('hint'), dark = document.getElementById('dark');
+const heroHead = document.querySelector('.hero .head'), heroPhone = document.getElementById('heroPhone');
+const steps = [...document.querySelectorAll('.step')], dots = [...document.querySelectorAll('.dots i')], layers = [...document.querySelectorAll('.story .layer')];
+const shareL = document.getElementById('shareL'), shareR = document.getElementById('shareR');
+const stage = document.getElementById('themeStage'), tName = document.getElementById('themeName'), tCount = document.getElementById('themeCount'),
+  tScreen = document.getElementById('themeScreen'), tEyebrow = document.getElementById('themeEyebrow');
+let lastStep = -1, lastTheme = -1;
+
+function frame() {
+  // hero: headline drifts up and fades, phone rises to the middle
+  const ph = progress(S.hero);
+  heroHead.style.transform = `translateY(${-ph * 120}px) scale(${1 - ph * 0.12})`;
+  heroHead.style.opacity = 1 - clamp(ph * 1.6);
+  const rise = clamp(ph * 1.4), land = innerHeight - (innerHeight + 52 - heroPhone.offsetHeight) / 2 + 26;
+  heroPhone.style.transform = `translate(-50%, ${-rise * land}px) scale(${0.9 + rise * 0.1})`;
+  hint.style.opacity = ph > 0.03 ? 0 : 1;
+  const dr = dark.getBoundingClientRect(); nav.classList.toggle('dark', dr.top < 52 && dr.bottom > 52);
+
+  // story: one step per third
+  const st = Math.min(2, Math.floor(progress(S.story) * 3));
+  if (st !== lastStep) {
+    lastStep = st;
+    steps.forEach((s, i) => s.classList.toggle('on', i === st));
+    dots.forEach((d, i) => d.classList.toggle('on', i === st));
+    layers.forEach((l, i) => l.classList.toggle('on', i === st));
+  }
+
+  // sharing: two phones slide in from both sides
+  const sh = clamp(progress(S.share) * 1.6);
+  const off = (1 - sh) * Math.min(innerWidth * 0.5, 420);
+  shareL.style.transform = `translateX(${-off}px) rotate(${(1 - sh) * -8}deg)`;
+  shareR.style.transform = `translateX(${off}px) rotate(${(1 - sh) * 8}deg)`;
+
+  // themes: walk through all 16
+  const ti = Math.min(THEMES.length - 1, Math.floor(progress(S.themes) * THEMES.length));
+  if (ti !== lastTheme) {
+    lastTheme = ti;
+    const [name, a, bg, alt, tx] = THEMES[ti];
+    stage.style.backgroundColor = bg; stage.style.color = tx;
+    tName.textContent = name; tName.style.color = a; tEyebrow.style.color = a;
+    tCount.textContent = `${ti + 1} / ${THEMES.length}`;
+    const ui = tScreen.querySelector('.ui');
+    if (ui) { ui.style.setProperty('--a', a); ui.style.setProperty('--bg', bg); ui.style.setProperty('--alt', alt); ui.style.setProperty('--tx', tx); }
+    [...sw.children].forEach((el, i) => el.classList.toggle('on', i === ti));
+  }
+}
+let ticking = false;
+const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { frame(); ticking = false; }); } };
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+frame();
+</script>
 </body>
 </html>
