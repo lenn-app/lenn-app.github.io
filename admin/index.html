@@ -242,9 +242,15 @@ $('kakao').addEventListener('click', async () => {
 $('logout').addEventListener('click', async () => { await sb.auth.signOut(); show('vLogin'); });
 
 async function start() {
+  const params = new URLSearchParams(location.search + '&' + location.hash.slice(1));
+  const authErr = params.get('error_description') || params.get('error');
   const { data: { session } } = await sb.auth.getSession();
-  if (location.search.includes('code=')) history.replaceState(null, '', location.pathname);
-  if (!session) { show('vLogin'); return; }
+  if (location.search || location.hash) history.replaceState(null, '', location.pathname);
+  if (!session) {
+    show('vLogin');
+    if (authErr) showErr('로그인하지 못했어요: ' + authErr);
+    return;
+  }
   try { await call('me'); } catch { return; }
   show('vApp');
   tab('summary');
