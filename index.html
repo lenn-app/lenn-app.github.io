@@ -180,6 +180,8 @@ h1, h2, h3, p { margin: 0; }
 .swatches i { width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 2px 6px rgba(0,0,0,.15); transition: transform .3s; }
 .swatches i.on { transform: scale(1.35); }
 
+.duo { justify-self: center; display: flex; }
+.duo .phone { z-index: 1; } .duo .back { order: 2; z-index: 0; margin-left: calc(var(--w) * -.34); transform: translateY(5%) rotate(5deg); }
 .tdesc { font-size: 19px; line-height: 1.6; opacity: .75; margin-top: 14px; min-height: 1.6em; }
 .decor { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .decor i { position: absolute; font-style: normal; opacity: .22; transition: color .6s; animation: bob 7s ease-in-out infinite alternate; }
@@ -229,7 +231,8 @@ footer nav { display: flex; gap: 20px; }
   .custom .phone { --w: min(220px, 52vw, 30vh); grid-row: 2; align-self: start; }
   .rgrid { grid-template-columns: 1fr; gap: 48px; } .reportsec { padding: 110px 0; } .chips { justify-content: center; } .rtext { text-align: center; }
   .sharepill { right: 8px; }
-  .story .phone, .themes .phone { --w: min(220px, 52vw, 30vh); grid-row: 2; align-self: start; }
+  .story .phone { --w: min(220px, 52vw, 30vh); grid-row: 2; align-self: start; }
+  .themes .phone { --w: min(210px, 50vw, 28vh); } .duo { grid-row: 2; align-self: start; }
   .swatches { max-width: 240px; }
   .steps { min-height: 190px; }
   .step p { font-size: 16px; margin-top: 10px; }
@@ -286,7 +289,10 @@ footer nav { display: flex; gap: 20px; }
       <p class="tdesc" id="themeDesc"></p>
       <div class="swatches" id="swatches"></div>
     </div>
-    <div class="phone"><div class="screen" id="themeScreen"></div></div>
+    <div class="duo">
+      <div class="phone back"><div class="screen" id="themeDark"></div></div>
+      <div class="phone"><div class="screen" id="themeScreen"></div></div>
+    </div>
   </div>
 </section>
 
@@ -473,7 +479,7 @@ const THEMES = [
   ['sakura', '벚꽃', '꽃잎이 흩날리는 봄날의 연분홍', '#F2789A', '#FFF6F8', '#FFF0F3', '#3B2A30', 'GowunDodum', 1, '❀'],
 ];
 /* Themes with a capture at shots/theme-<key>.webp; the others are drawn (drawCal). */
-const THEME_SHOTS = [];
+const THEME_SHOTS = ['sakura'];
 const SPEND = { 1: 684800, 2: 87400, 3: 314033, 4: 61200, 5: 128500, 6: 166500, 7: 109050, 8: 222890, 9: 450000, 10: 268530 };
 const drawCal = ([, , , a, bg, alt, tx, face, size]) => `<div class="ui cal" style="--a:${a};--bg:${bg};--alt:${alt};--tx:${tx};--f:${face},var(--font);--fs:${size}">
     <div class="hd">가계부</div><div class="lab">12월 지출</div><div class="big num">2,622,069원</div>
@@ -532,12 +538,15 @@ const io = new IntersectionObserver((es) => es.forEach((e) => {
 document.querySelectorAll('.rv').forEach((el) => io.observe(el));
 
 /* ---------- themes: one screen each, stacked ---------- */
-const sw = document.getElementById('swatches'), tScreen = document.getElementById('themeScreen'), decor = document.getElementById('decor');
+const sw = document.getElementById('swatches'), tScreen = document.getElementById('themeScreen'), tDark = document.getElementById('themeDark'), decor = document.getElementById('decor');
 THEMES.forEach((th) => {
   const i = document.createElement('i'); i.style.background = th[3]; sw.appendChild(i);
   const l = document.createElement('div'); l.className = 'layer';
   l.innerHTML = THEME_SHOTS.includes(th[0]) ? `<img src="/shots/theme-${th[0]}.webp" alt="${th[1]} 테마 화면" loading="lazy">` : drawCal(th);
   tScreen.appendChild(l);
+  const k = document.createElement('div'); k.className = 'layer';
+  k.innerHTML = `<img src="/shots/theme-${th[0]}-dark.webp" alt="${th[1]} 테마 다크 모드 화면" loading="lazy">`;
+  tDark.appendChild(k);
 });
 [[6, 16, 34], [14, 74, 52], [27, 10, 26], [38, 86, 30], [47, 18, 44], [58, 90, 24], [70, 12, 30], [80, 82, 40], [91, 24, 56], [95, 64, 28]].forEach(([x, y, z], n) => {
   const i = document.createElement('i'); i.style.cssText = `left:${x}%;top:${y}%;font-size:${z}px;animation-delay:${-n * 0.9}s`; decor.appendChild(i);
@@ -625,6 +634,7 @@ function frame() {
     tDesc.textContent = desc; tEyebrow.style.color = a;
     [...decor.children].forEach((el) => { el.textContent = mark; el.style.color = a; });
     [...tScreen.children].forEach((el, i) => el.classList.toggle('on', i === ti));
+    [...tDark.children].forEach((el, i) => el.classList.toggle('on', i === ti));
     [...sw.children].forEach((el, i) => el.classList.toggle('on', i === ti));
   }
 }
