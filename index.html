@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LENN 가계부</title>
-<meta name="description" content="테마도 글꼴도 화면 구성도 내 마음대로 꾸미는 가계부. 카드 실적과 예산까지 한눈에.">
+<meta name="description" content="카드 실적과 예산, 돈의 흐름까지 한눈에. 테마도 글꼴도 화면 구성도 내 마음대로 꾸미는 가계부.">
 <meta property="og:title" content="LENN 가계부">
 <meta property="og:description" content="테마도 글꼴도 화면 구성도 내 마음대로 꾸미는 가계부.">
 <style>
@@ -14,7 +14,6 @@
 @font-face { font-family: CuteFont; src: url(/fonts/CuteFont.woff) format('woff'); font-display: swap; }
 @font-face { font-family: Dongle; src: url(/fonts/Dongle.woff) format('woff'); font-display: swap; }
 @font-face { font-family: GowunDodum; src: url(/fonts/GowunDodum.woff) format('woff'); font-display: swap; }
-@font-face { font-family: Sunflower; src: url(/fonts/Sunflower.woff) format('woff'); font-display: swap; }
 @font-face { font-family: Gaegu; src: url(/fonts/Gaegu.woff) format('woff'); font-display: swap; }
 @font-face { font-family: GowunBatang; src: url(/fonts/GowunBatang.woff) format('woff'); font-display: swap; }
 /* ---------- base ---------- */
@@ -151,7 +150,7 @@ h1, h2, h3, p { margin: 0; }
 .rcard .li .m b { display: block; height: 100%; width: 0; border-radius: 99px; transition: width 1.4s cubic-bezier(.2,.7,.2,1) .6s; }
 .rcard.in .li .m b { width: var(--to); }
 .rcard .foot { margin-top: 22px; font-size: 12px; color: var(--ink3); text-align: right; }
-.sharepill { position: absolute; right: -6px; bottom: 34px; background: #FEE500; color: rgba(0,0,0,.85); font-weight: 600; font-size: 14px; padding: 10px 16px; border-radius: 99px;
+.sharepill { position: absolute; right: -6px; bottom: -20px; background: #FEE500; color: rgba(0,0,0,.85); font-weight: 600; font-size: 14px; padding: 10px 16px; border-radius: 99px;
   box-shadow: 0 10px 24px rgba(0,0,0,.18); opacity: 0; transform: scale(.6); transition: opacity .4s 1.4s, transform .5s cubic-bezier(.3,1.6,.5,1) 1.4s; }
 .rcard.in .sharepill { opacity: 1; transform: scale(1); }
 
@@ -249,15 +248,15 @@ footer nav { display: flex; gap: 20px; }
 
 <header class="nav">
   <b>LENN 가계부</b>
-  <nav><a href="#design">꾸미기</a><a href="#features">기능</a><a href="/support/">도움말</a></nav>
+  <nav><a href="#features">기능</a><a href="#design">꾸미기</a><a href="/support/">도움말</a></nav>
 </header>
 
-<!-- 1. HERO -->
+<!-- HERO -->
 <section class="hero" data-scrub="hero">
   <div class="stick">
     <div class="head">
       <h1>돈 흐름이<br><span class="g">한눈에.</span></h1>
-      <p class="lead">내 마음대로 꾸미는 가계부, LENN 가계부.</p>
+      <p class="lead">쓰기 쉽고, 내 마음대로 꾸미는 가계부.</p>
     </div>
     <div class="phone" id="heroPhone">
       <div class="screen"><img src="/shots/home.webp" alt="LENN 가계부의 달력 화면" width="780" height="1691"></div>
@@ -266,60 +265,7 @@ footer nav { display: flex; gap: 20px; }
   </div>
 </section>
 
-<!-- 2. MAKE IT YOURS: themes, fonts, layout -->
-<section class="themes" id="design" data-scrub="themes">
-  <div class="stick" id="themeStage">
-    <div class="decor" id="decor" aria-hidden="true"></div>
-    <div>
-      <div class="eyebrow" id="themeEyebrow">테마</div>
-      <h2 class="title" style="font-size:clamp(28px,3.6vw,44px)">내 취향대로,<br>가계부를 갈아입혀요.</h2>
-      <div class="tname" id="themeName">러블리</div>
-      <p class="tdesc" id="themeDesc"></p>
-      <div class="swatches" id="swatches"></div>
-    </div>
-    <div class="duo">
-      <div class="phone back"><div class="screen" id="themeDark"></div></div>
-      <div class="phone"><div class="screen" id="themeScreen"></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="fontsec" id="fontsec">
-  <div class="wrap">
-    <div class="rv">
-      <div class="eyebrow">글꼴</div>
-      <h2 class="title">글씨도 내 마음에<br>쏙 들게.</h2>
-      <p class="lead">손글씨부터 단정한 명조까지, 고르면 앱 전체 글씨가 바뀌어요.</p>
-    </div>
-    <div class="fsample" id="fsample">오늘도 알뜰하게 잘 썼어요</div>
-    <p class="fnote" id="fnote"></p>
-    <div class="fbtns" id="fbtns"></div>
-  </div>
-</section>
-
-<section class="custom" data-scrub="custom">
-  <div class="stick">
-    <div>
-      <div class="eyebrow">화면 구성</div>
-      <h2 class="title" style="font-size:clamp(34px,5vw,60px)">보고 싶은 대로<br>보여 줘요.</h2>
-      <p class="lead">같은 내역도 내가 편한 모습으로. 필요한 칸만 남기고 순서도 바꿔요.</p>
-      <div class="pills" id="pills"><span class="on">달력</span><span>주간</span><span>날짜별</span><span>요약</span><span>다크</span></div>
-      <div class="mcap" id="mcap"></div>
-      <div class="chips"><span>간단·기본·상세 모드</span><span>탭 순서 바꾸기</span><span>칸 넣고 빼기</span><span>아이콘 모음 6가지</span></div>
-    </div>
-    <div class="phone">
-      <div class="screen">
-        <div class="layer on"><img src="/shots/home.webp" alt="한 달 달력으로 보는 화면" width="780" height="1691" loading="lazy"></div>
-        <div class="layer"><img src="/shots/week.webp" alt="한 주를 하루씩 칸으로 보는 화면" width="780" height="1691" loading="lazy"></div>
-        <div class="layer"><img src="/shots/list.webp" alt="내역을 날짜별로 보는 화면" width="780" height="1691" loading="lazy"></div>
-        <div class="layer"><img src="/shots/summary.webp" alt="하루를 한 줄로 요약해 보는 화면" width="780" height="1691" loading="lazy"></div>
-        <div class="layer"><img src="/shots/dark.webp" alt="다크 모드 달력 화면" width="780" height="1691" loading="lazy"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 3. QUICK INPUT -->
+<!-- QUICK INPUT -->
 <section class="story" id="features" data-scrub="story">
   <div class="stick">
     <div>
@@ -341,7 +287,7 @@ footer nav { display: flex; gap: 20px; }
   </div>
 </section>
 
-<!-- 3. CARDS -->
+<!-- CARDS -->
 <section class="cardsec">
   <div class="wrap">
     <div class="center rv">
@@ -360,7 +306,7 @@ footer nav { display: flex; gap: 20px; }
   </div>
 </section>
 
-<!-- 4. BUDGET & STATS -->
+<!-- BUDGET & STATS -->
 <section class="statsec" id="dark">
   <div class="wrap">
     <div class="center rv">
@@ -400,7 +346,7 @@ footer nav { display: flex; gap: 20px; }
   </div>
 </section>
 
-<!-- 5. SHARING -->
+<!-- SHARING -->
 <section class="share" data-scrub="share">
   <div class="stick">
     <div class="center wrap">
@@ -415,7 +361,60 @@ footer nav { display: flex; gap: 20px; }
   </div>
 </section>
 
-<!-- 7. PRIVACY -->
+<!-- MAKE IT YOURS: themes, layout, fonts -->
+<section class="themes" id="design" data-scrub="themes">
+  <div class="stick" id="themeStage">
+    <div class="decor" id="decor" aria-hidden="true"></div>
+    <div>
+      <div class="eyebrow" id="themeEyebrow">테마</div>
+      <h2 class="title" style="font-size:clamp(28px,3.6vw,44px)">내 취향대로,<br>가계부를 갈아입혀요.</h2>
+      <div class="tname" id="themeName">러블리</div>
+      <p class="tdesc" id="themeDesc"></p>
+      <div class="swatches" id="swatches"></div>
+    </div>
+    <div class="duo">
+      <div class="phone back"><div class="screen" id="themeDark"></div></div>
+      <div class="phone"><div class="screen" id="themeScreen"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="custom" data-scrub="custom">
+  <div class="stick">
+    <div>
+      <div class="eyebrow">화면 구성</div>
+      <h2 class="title" style="font-size:clamp(34px,5vw,60px)">보고 싶은 대로<br>보여 줘요.</h2>
+      <p class="lead">같은 내역도 내가 편한 모습으로. 필요한 칸만 남기고 순서도 바꿔요.</p>
+      <div class="pills" id="pills"><span class="on">달력</span><span>주간</span><span>날짜별</span><span>요약</span><span>다크</span></div>
+      <div class="mcap" id="mcap"></div>
+      <div class="chips"><span>간단·기본·상세 모드</span><span>탭 순서 바꾸기</span><span>칸 넣고 빼기</span><span>아이콘 모음 6가지</span></div>
+    </div>
+    <div class="phone">
+      <div class="screen">
+        <div class="layer on"><img src="/shots/home.webp" alt="한 달 달력으로 보는 화면" width="780" height="1691" loading="lazy"></div>
+        <div class="layer"><img src="/shots/week.webp" alt="한 주를 하루씩 칸으로 보는 화면" width="780" height="1691" loading="lazy"></div>
+        <div class="layer"><img src="/shots/list.webp" alt="내역을 날짜별로 보는 화면" width="780" height="1691" loading="lazy"></div>
+        <div class="layer"><img src="/shots/summary.webp" alt="하루를 한 줄로 요약해 보는 화면" width="780" height="1691" loading="lazy"></div>
+        <div class="layer"><img src="/shots/dark.webp" alt="다크 모드 달력 화면" width="780" height="1691" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fontsec" id="fontsec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">글꼴</div>
+      <h2 class="title">글씨도 내 마음에<br>쏙 들게.</h2>
+      <p class="lead">손글씨부터 단정한 명조까지, 고르면 앱 전체 글씨가 바뀌어요.</p>
+    </div>
+    <div class="fsample" id="fsample">오늘도 알뜰하게 잘 썼어요</div>
+    <p class="fnote" id="fnote"></p>
+    <div class="fbtns" id="fbtns"></div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
 <section class="priv">
   <div class="wrap">
     <div class="center rv">
@@ -440,7 +439,7 @@ footer nav { display: flex; gap: 20px; }
   </div>
 </section>
 
-<!-- 8. CTA -->
+<!-- CTA -->
 <section class="cta">
   <div class="wrap rv">
     <h2 class="title">곧 만나요.</h2>
@@ -464,7 +463,7 @@ const THEMES = [
   ['glass', '글래스', '은은한 빛 위에 떠 있는 유리 카드', '#3366F0', '#E8EEFF', '#14162B', 'Pretendard', 1, '●'],
   ['cozy', '코지', '따뜻한 버터크림 색에 동글한 글씨', '#E06A12', '#FFF9E8', '#3D3326', 'Dongle', 1.4, '★'],
   ['sakura', '벚꽃', '꽃잎이 흩날리는 봄날의 연분홍', '#F2789A', '#FFF6F8', '#3B2A30', 'GowunDodum', 1, '❀'],
-  ['clay', '클레이', '말랑한 입체 카드와 캔디색 아이콘', '#6157F0', '#EEF0FB', '#2A2D4A', 'Sunflower', 1, '◆'],
+  ['warm', '웜 뉴트럴', '베이지 톤에 명조 글씨의 차분한 분위기', '#B0533A', '#F6F1EA', '#2B2520', 'GowunBatang', 0.95, '✦'],
 ];
 /* ---------- drawn screens: replace a [data-shot] with <img> when its capture arrives ---------- */
 const row = (name, sub, amt, plus) => `<div class="row"><span class="dot"></span><span class="grow">${name}<br><span class="sm">${sub}</span></span><span class="amt num ${plus ? 'plus' : ''}">${amt}</span></div>`;
