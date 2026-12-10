@@ -187,18 +187,6 @@ h1, h2, h3, p { margin: 0; }
 .decor i { position: absolute; font-style: normal; opacity: .22; transition: color .6s; animation: bob 7s ease-in-out infinite alternate; }
 @keyframes bob { from { transform: translateY(-10px) rotate(-8deg); } to { transform: translateY(14px) rotate(10deg); } }
 .themes .stick > :not(.decor) { position: relative; }
-/* drawn 달력 page, in each theme's colours and lettering, until its capture arrives */
-.cal { --f: inherit; gap: 0; padding-top: calc(var(--w) * .2); }
-.cal .hd { font-family: var(--f); font-size: calc(1.7em * var(--fs, 1)); font-weight: 700; line-height: 1.1; }
-.cal .lab { font-family: var(--f); font-size: calc(1em * var(--fs, 1)); margin-top: 1em; color: var(--a); line-height: 1.2; }
-.cal .big { margin-top: .05em; }
-.cal .tabs2 { display: flex; gap: 1.2em; font-family: var(--f); font-size: calc(1.1em * var(--fs, 1)); margin: .9em 0 .5em; }
-.cal .tabs2 b { border-bottom: .16em solid var(--a); padding-bottom: .2em; } .cal .tabs2 span { opacity: .45; }
-.cal .grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: .75em; text-align: center; background: var(--alt); border-radius: 1.2em; padding: .9em .3em; transition: background .6s; }
-.cal .grid div { font-size: .85em; font-weight: 600; min-height: 2.3em; } .cal .grid .wd { opacity: .5; min-height: 0; font-family: var(--f); }
-.cal .grid small { display: block; font-size: .55em; letter-spacing: -.03em; font-weight: 500; color: var(--a); margin-top: .15em; }
-.cal .grid .on { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; margin: -.2em 0; border-radius: 50%; background: var(--a); color: #fff; }
-
 /* ---------- fonts ---------- */
 .fontsec { padding: 160px 0; text-align: center; overflow: hidden; }
 .fsample { text-wrap: balance; margin-top: 56px; min-height: 1.5em; font-size: clamp(40px, 8vw, 104px); line-height: 1.25; display: grid; place-items: center; }
@@ -469,23 +457,15 @@ footer nav { display: flex; gap: 20px; }
 </footer>
 
 <script>
-/* ---------- six of the app's themes (src/design/systems): key, name, description, accent, bg, surfaceAlt, text, face, face size, decor ---------- */
+/* ---------- six of the app's themes (src/design/systems): key, name, description, accent, bg, text, face, face size, decor; screens are shots/theme-<key>.webp and -dark.webp ---------- */
 const THEMES = [
-  ['lovely', '러블리', '하트가 가득한 핑크빛 페이지', '#FF4F8B', '#FFEFF4', '#FFFFFF', '#4A1D2E', 'SingleDay', 1.05, '♥'],
-  ['pastel', '파스텔 다이어리', '크림색 종이에 동글동글한 손글씨', '#D45E8C', '#FFF8F3', '#FFF1F4', '#4A3B42', 'CuteFont', 1.3, '✿'],
-  ['mallang', '말랑', '딸기우유 핑크에 스티커 같은 카드', '#D04F74', '#FFF7EC', '#FFF0E6', '#4B3A2F', 'Jua', 1, '●'],
-  ['cozy', '코지', '따뜻한 버터크림 색에 동글한 글씨', '#E06A12', '#FFF9E8', '#FFF4D6', '#3D3326', 'Dongle', 1.4, '★'],
-  ['clay', '클레이', '말랑한 입체 카드와 캔디색 아이콘', '#6157F0', '#EEF0FB', '#FFFFFF', '#2A2D4A', 'Sunflower', 1, '◆'],
-  ['sakura', '벚꽃', '꽃잎이 흩날리는 봄날의 연분홍', '#F2789A', '#FFF6F8', '#FFF0F3', '#3B2A30', 'GowunDodum', 1, '❀'],
+  ['lovely', '러블리', '하트가 가득한 핑크빛 페이지', '#FF4F8B', '#FFEFF4', '#4A1D2E', 'SingleDay', 1.05, '♥'],
+  ['pastel', '파스텔 다이어리', '크림색 종이에 동글동글한 손글씨', '#D45E8C', '#FFF8F3', '#4A3B42', 'CuteFont', 1.3, '✿'],
+  ['mallang', '말랑', '딸기우유 핑크에 스티커 같은 카드', '#D04F74', '#FFF7EC', '#4B3A2F', 'Jua', 1, '●'],
+  ['cozy', '코지', '따뜻한 버터크림 색에 동글한 글씨', '#E06A12', '#FFF9E8', '#3D3326', 'Dongle', 1.4, '★'],
+  ['clay', '클레이', '말랑한 입체 카드와 캔디색 아이콘', '#6157F0', '#EEF0FB', '#2A2D4A', 'Sunflower', 1, '◆'],
+  ['sakura', '벚꽃', '꽃잎이 흩날리는 봄날의 연분홍', '#F2789A', '#FFF6F8', '#3B2A30', 'GowunDodum', 1, '❀'],
 ];
-/* Themes with a capture at shots/theme-<key>.webp; the others are drawn (drawCal). */
-const THEME_SHOTS = ['sakura'];
-const SPEND = { 1: 684800, 2: 87400, 3: 314033, 4: 61200, 5: 128500, 6: 166500, 7: 109050, 8: 222890, 9: 450000, 10: 268530 };
-const drawCal = ([, , , a, bg, alt, tx, face, size]) => `<div class="ui cal" style="--a:${a};--bg:${bg};--alt:${alt};--tx:${tx};--f:${face},var(--font);--fs:${size}">
-    <div class="hd">가계부</div><div class="lab">12월 지출</div><div class="big num">2,622,069원</div>
-    <div class="tabs2"><b>달력</b><span>내역</span></div>
-    <div class="grid">${[...'일월화수목금토'].map((d) => `<div class="wd">${d}</div>`).join('')}<div></div><div></div>${Array.from({ length: 31 }, (_, i) => i + 1).map((d) => `<div>${d === 11 ? '<span class="on">11</span>' : d}${SPEND[d] ? `<small class="num">-${SPEND[d].toLocaleString('ko-KR')}</small>` : ''}</div>`).join('')}</div><div style="margin-top:.6em">${row('꽃다발', '선물', '-35,000')}${row('장보기', '식료품', '-63,500')}</div>${tabs}</div>`;
-
 /* ---------- drawn screens: replace a [data-shot] with <img> when its capture arrives ---------- */
 const row = (name, sub, amt, plus) => `<div class="row"><span class="dot"></span><span class="grow">${name}<br><span class="sm">${sub}</span></span><span class="amt num ${plus ? 'plus' : ''}">${amt}</span></div>`;
 const tabs = '<div class="tabbar"><i></i><i></i><i></i><i></i><i></i></div>';
@@ -542,7 +522,7 @@ const sw = document.getElementById('swatches'), tScreen = document.getElementByI
 THEMES.forEach((th) => {
   const i = document.createElement('i'); i.style.background = th[3]; sw.appendChild(i);
   const l = document.createElement('div'); l.className = 'layer';
-  l.innerHTML = THEME_SHOTS.includes(th[0]) ? `<img src="/shots/theme-${th[0]}.webp" alt="${th[1]} 테마 화면" loading="lazy">` : drawCal(th);
+  l.innerHTML = `<img src="/shots/theme-${th[0]}.webp" alt="${th[1]} 테마 화면" loading="lazy">`;
   tScreen.appendChild(l);
   const k = document.createElement('div'); k.className = 'layer';
   k.innerHTML = `<img src="/shots/theme-${th[0]}-dark.webp" alt="${th[1]} 테마 다크 모드 화면" loading="lazy">`;
@@ -628,7 +608,7 @@ function frame() {
   const ti = Math.min(THEMES.length - 1, Math.floor(progress(S.themes) * THEMES.length));
   if (ti !== lastTheme) {
     lastTheme = ti;
-    const [, name, desc, a, bg, , tx, face, size, mark] = THEMES[ti];
+    const [, name, desc, a, bg, tx, face, size, mark] = THEMES[ti];
     stage.style.backgroundColor = bg; stage.style.color = tx;
     tName.textContent = name; tName.style.color = a; tName.style.fontFamily = `${face},var(--font)`; tName.style.lineHeight = 1.15 / size; tName.style.zoom = size;
     tDesc.textContent = desc; tEyebrow.style.color = a;
