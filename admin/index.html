@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>관리자 - LENN 가계부</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f7f9; --card:#fff; --line:rgba(127,127,127,.22); --sub:rgba(127,127,127,1); --acc:#3b6cf6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111214; --card:#1b1c20; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif; background:var(--bg); line-height:1.55; }
+  header { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:12px; padding:12px 20px; background:var(--bg); border-bottom:1px solid var(--line); }
+  header h1 { font-size:1.05rem; margin:0; flex:1; }
+  main { max-width:980px; margin:0 auto; padding:20px 16px 80px; }
+  button, input, select { font:inherit; color:inherit; }
+  button { cursor:pointer; border:1px solid var(--line); background:var(--card); border-radius:10px; padding:7px 12px; }
+  button.primary { background:var(--acc); color:#fff; border-color:transparent; font-weight:700; padding:12px 18px; }
+  button.kakao { background:#fee500; color:#191919; border-color:transparent; font-weight:700; padding:12px 18px; }
+  button:disabled { opacity:.5; cursor:default; }
+  .hidden { display:none !important; }
+  .tabs, .seg { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px; }
+  .tabs button[aria-pressed=true], .seg button[aria-pressed=true] { background:var(--acc); color:#fff; border-color:transparent; }
+  .badge { display:inline-block; min-width:1.4em; margin-left:4px; padding:0 6px; border-radius:99px; background:#e5484d; color:#fff; font-size:.8em; font-weight:700; text-align:center; }
+  .card { background:var(--card); border-radius:14px; padding:16px 18px; margin-bottom:12px; }
+  .center { max-width:420px; margin:12vh auto 0; text-align:center; }
+  .center p { color:var(--sub); }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; margin-bottom:12px; }
+  .tile .n { font-size:1.8rem; font-weight:800; font-variant-numeric:tabular-nums; }
+  .tile .l { color:var(--sub); font-size:.9rem; }
+  .bars { display:flex; align-items:flex-end; gap:4px; height:120px; margin-top:10px; }
+  .bars div { flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:4px; height:100%; font-size:.7rem; color:var(--sub); }
+  .bars i { display:block; width:100%; background:var(--acc); border-radius:4px 4px 0 0; min-height:2px; }
+  h2 { font-size:1rem; margin:0 0 6px; }
+  .meta { color:var(--sub); font-size:.85rem; display:flex; gap:10px; flex-wrap:wrap; }
+  .body { white-space:pre-wrap; word-break:break-word; margin:10px 0; }
+  .actions { display:flex; gap:6px; flex-wrap:wrap; }
+  .kind { font-weight:700; }
+  .st-new { color:#e5484d; } .st-answered { color:#2f9e62; } .st-closed { color:var(--sub); }
+  .search { display:flex; gap:8px; margin-bottom:12px; }
+  .search input { flex:1; border:1px solid var(--line); border-radius:10px; padding:9px 12px; background:var(--card); }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--sub); font-weight:600; white-space:nowrap; }
+  .scroll { overflow-x:auto; }
+  .mono { font-family:ui-monospace,Consolas,monospace; font-size:.8rem; color:var(--sub); word-break:break-all; }
+  #err { color:#e5484d; min-height:1.4em; }
+  .empty { color:var(--sub); text-align:center; padding:30px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LENN 관리자</h1>
+  <button id="logout" class="hidden">로그아웃</button>
+</header>
+<main>
+  <section id="vLogin" class="center hidden">
+    <h2 style="font-size:1.3rem">운영자 로그인</h2>
+    <p>관리자로 등록된 계정만 들어올 수 있어요.</p>
+    <button class="kakao" id="kakao">카카오로 로그인</button>
+  </section>
+
+  <section id="vDenied" class="center hidden">
+    <h2 style="font-size:1.3rem">관리자 권한이 없는 계정이에요</h2>
+    <p>이 계정을 관리자로 등록하려면 아래 계정 ID를 관리자 목록에 추가해 주세요.</p>
+    <p class="mono" id="myId"></p>
+  </section>
+
+  <section id="vApp" class="hidden">
+    <nav class="tabs" id="tabs">
+      <button data-tab="summary" aria-pressed="true">요약</button>
+      <button data-tab="inquiries">문의<span class="badge hidden" id="newBadge"></span></button>
+      <button data-tab="users">사용자</button>
+    </nav>
+
+    <div data-pane="summary">
+      <div class="tiles" id="tiles"></div>
+      <div class="card"><h2>최근 14일 가입</h2><div class="bars" id="bars"></div></div>
+      <div class="tiles">
+        <div class="card"><h2>로그인 방법</h2><div id="providers"></div></div>
+        <div class="card"><h2>AI 도우미 (최근 7일)</h2><div id="ai"></div></div>
+      </div>
+    </div>
+
+    <div data-pane="inquiries" class="hidden">
+      <div class="seg" id="seg">
+        <button data-st="new" aria-pressed="true">새 문의</button>
+        <button data-st="answered">답변함</button>
+        <button data-st="closed">닫음</button>
+        <button data-st="">전체</button>
+      </div>
+      <div id="inqList"></div>
+    </div>
+
+    <div data-pane="users" class="hidden">
+      <form class="search" id="userForm">
+        <input id="userQ" placeholder="이메일, 이름, 계정 ID로 찾기 (비우면 최근 가입 50명)">
+        <button>찾기</button>
+      </form>
+      <div class="card scroll"><table><thead><tr>
+        <th>사용자</th><th>로그인</th><th>가입</th><th>마지막 접속</th><th>가계부</th><th>함께 쓰기</th><th>AI 30일</th>
+      </tr></thead><tbody id="userRows"></tbody></table></div>
+    </div>
+  </section>
+  <p id="err" role="alert"></p>
+</main>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.119.2';
+
+const SB_URL = 'https://swlkhaodpesxzkgoiply.supabase.co';
+const SB_KEY = 'sb_publishable_k4unnBxj_Wvj4qa71rvg5w_LNo6xZMJ';
+const sb = createClient(SB_URL, SB_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
+const $ = (id) => document.getElementById(id);
+const KIND = { question: '사용 방법', bug: '오류', idea: '기능 제안', account: '계정·동기화', other: '기타' };
+const STATUS = { new: '새 문의', answered: '답변함', closed: '닫음' };
+const PROVIDER = { apple: 'Apple', google: 'Google', kakao: '카카오', email: '이메일' };
+
+// Builds DOM with textContent only: inquiries are written by anyone, never insert them as HTML.
+function el(tag, props = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') n.className = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) n.append(k instanceof Node ? k : String(k));
+  return n;
+}
+const when = (t) => t ? new Date(t).toLocaleString('ko-KR', { year: '2-digit', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-';
+const num = (n) => Number(n || 0).toLocaleString('ko-KR');
+const showErr = (t) => { $('err').textContent = t || ''; };
+
+function show(view) {
+  for (const v of ['vLogin', 'vDenied', 'vApp']) $(v).classList.toggle('hidden', v !== view);
+  $('logout').classList.toggle('hidden', view === 'vLogin');
+}
+
+async function call(action, extra = {}) {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { show('vLogin'); throw new Error('auth'); }
+  const r = await fetch(`${SB_URL}/functions/v1/admin`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
+    body: JSON.stringify({ action, ...extra }),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401) { show('vLogin'); throw new Error('auth'); }
+  if (r.status === 403) { $('myId').textContent = session.user.id; show('vDenied'); throw new Error('forbidden'); }
+  if (!r.ok) throw new Error(j.error || 'server');
+  return j;
+}
+const safe = (p) => p.catch((e) => { if (!['auth', 'forbidden'].includes(e.message)) showErr('불러오지 못했어요. 잠시 뒤에 다시 시도해 주세요.'); });
+
+/* 요약 */
+async function loadSummary() {
+  const s = await call('summary');
+  $('tiles').replaceChildren(
+    ...[['전체 사용자', s.users_total], ['최근 7일 가입', s.users_7d], ['최근 7일 접속', s.active_7d],
+        ['동기화 사용', s.sync_users], ['함께 쓰는 가계부', s.shared_ledgers], ['새 문의', s.inquiries_new]]
+      .map(([l, n]) => el('div', { class: 'card tile' }, el('div', { class: 'n' }, num(n)), el('div', { class: 'l' }, l))));
+  const days = s.signups_14d || [];
+  const max = Math.max(1, ...days.map((d) => d.n));
+  $('bars').replaceChildren(...days.map((d) => el('div', { title: `${d.day} ${d.n}명` },
+    d.n ? String(d.n) : '', el('i', { style: `height:${(d.n / max) * 80}%` }), d.day.slice(8))));
+  const prov = Object.entries(s.providers || {});
+  $('providers').replaceChildren(...(prov.length ? prov.map(([k, n]) => el('div', {}, `${PROVIDER[k] || k}: ${num(n)}명`)) : [el('div', { class: 'meta' }, '아직 없어요')]));
+  const ai = Object.entries(s.ai_7d || {});
+  const AIK = { sms: '문자 읽기', import: '가져오기 열 맞추기', category: '분류 추천' };
+  $('ai').replaceChildren(...(ai.length ? ai.map(([k, v]) => el('div', {}, `${AIK[k] || k}: ${num(v.count)}회 · ${num(v.tokens)} 토큰`)) : [el('div', { class: 'meta' }, '사용 기록이 없어요')]));
+  setBadge(s.inquiries_new);
+}
+function setBadge(n) { $('newBadge').textContent = n; $('newBadge').classList.toggle('hidden', !n); }
+
+/* 문의 */
+let inqStatus = 'new';
+async function loadInquiries() {
+  const { items } = await call('inquiries', { status: inqStatus });
+  if (!items.length) { $('inqList').replaceChildren(el('div', { class: 'empty' }, '문의가 없어요')); return; }
+  $('inqList').replaceChildren(...items.map(inquiryCard));
+}
+function inquiryCard(q) {
+  const subject = '[LENN 가계부] 문의 답변드려요';
+  const quoted = q.body.split('\n').map((l) => '> ' + l).join('\n');
+  const mail = `mailto:${encodeURIComponent(q.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`안녕하세요, LENN 가계부예요.\n\n\n\n---\n${quoted}`)}`;
+  const setSt = (st) => async (e) => {
+    e.target.disabled = true;
+    await safe(call('inquiry-status', { id: q.id, status: st }).then(() => Promise.all([loadInquiries(), loadSummary()])));
+  };
+  return el('div', { class: 'card' },
+    el('div', { class: 'meta' },
+      el('span', { class: 'kind' }, KIND[q.kind] || q.kind),
+      el('span', { class: `st-${q.status}` }, STATUS[q.status]),
+      el('span', {}, when(q.created_at)),
+      el('span', {}, q.source === 'app' ? '앱' : '홈페이지'),
+      q.device ? el('span', {}, q.device) : null,
+      q.app_version ? el('span', {}, `v${q.app_version}`) : null),
+    el('div', { class: 'body' }, q.body),
+    el('div', { class: 'meta', style: 'margin-bottom:10px' }, q.email),
+    el('div', { class: 'actions' },
+      el('a', { href: mail }, el('button', { type: 'button', class: 'primary', style: 'padding:7px 12px' }, '답장 쓰기')),
+      q.status !== 'answered' ? el('button', { onclick: setSt('answered') }, '답변함으로') : null,
+      q.status !== 'closed' ? el('button', { onclick: setSt('closed') }, '닫기') : null,
+      q.status !== 'new' ? el('button', { onclick: setSt('new') }, '새 문의로') : null,
+      q.user_id ? el('button', { onclick: () => { $('userQ').value = q.user_id; tab('users'); } }, '사용자 보기') : null));
+}
+
+/* 사용자 */
+async function loadUsers() {
+  const { items } = await call('users', { q: $('userQ').value });
+  if (!items.length) { $('userRows').replaceChildren(el('tr', {}, el('td', { colspan: 7, class: 'empty' }, '찾는 사용자가 없어요'))); return; }
+  $('userRows').replaceChildren(...items.map((u) => el('tr', {},
+    el('td', {}, el('div', {}, u.name || u.email || '(이름 없음)'), u.name && u.email ? el('div', { class: 'meta' }, u.email) : null, el('div', { class: 'mono' }, u.id)),
+    el('td', {}, (u.providers || []).map((p) => PROVIDER[p] || p).join(', ') || '-'),
+    el('td', {}, when(u.created_at)),
+    el('td', {}, when(u.last_sign_in_at)),
+    el('td', {}, num(u.ledgers)),
+    el('td', {}, u.shared ? '함께 써요' : '-'),
+    el('td', {}, num(u.ai_30d)))));
+}
+
+/* 탭 */
+const loaders = { summary: loadSummary, inquiries: loadInquiries, users: loadUsers };
+function tab(name) {
+  for (const b of $('tabs').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.tab === name));
+  for (const p of document.querySelectorAll('[data-pane]')) p.classList.toggle('hidden', p.dataset.pane !== name);
+  showErr('');
+  safe(loaders[name]());
+}
+$('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) tab(b.dataset.tab); });
+$('seg').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  inqStatus = b.dataset.st;
+  for (const x of $('seg').children) x.setAttribute('aria-pressed', String(x === b));
+  safe(loadInquiries());
+});
+$('userForm').addEventListener('submit', (e) => { e.preventDefault(); safe(loadUsers()); });
+
+/* 로그인 */
+$('kakao').addEventListener('click', async () => {
+  const { error } = await sb.auth.signInWithOAuth({ provider: 'kakao', options: { redirectTo: location.origin + location.pathname } });
+  if (error) showErr('로그인을 시작하지 못했어요.');
+});
+$('logout').addEventListener('click', async () => { await sb.auth.signOut(); show('vLogin'); });
+
+async function start() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (location.search.includes('code=')) history.replaceState(null, '', location.pathname);
+  if (!session) { show('vLogin'); return; }
+  try { await call('me'); } catch { return; }
+  show('vApp');
+  tab('summary');
+}
+start();
+</script>
+</body>
+</html>
