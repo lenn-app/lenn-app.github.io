@@ -80,8 +80,6 @@ h1, h2, h3, p { margin: 0; }
 .ui .tabbar { margin-top: auto; display: flex; justify-content: space-around; padding: .9em 0 1.6em; border-top: 1px solid color-mix(in srgb, var(--tx) 8%, transparent); }
 .ui .tabbar i { width: 1.3em; height: 1.3em; border-radius: 6px; background: var(--tx); opacity: .18; }
 .ui .tabbar i:first-child { background: var(--a); opacity: 1; }
-.ui .btn { background: var(--a); color: #fff; text-align: center; border-radius: 12px; padding: .75em; font-weight: 600; }
-.ui .banner { background: var(--tx); color: var(--bg); border-radius: 14px; padding: .8em .9em; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
 .ui .chip { display: inline-block; font-size: .7em; padding: .15em .6em; border-radius: 99px; background: color-mix(in srgb, var(--a) 15%, transparent); color: var(--a); font-weight: 600; margin-left: .3em; vertical-align: middle; }
 
 /* ---------- 1. hero ---------- */
@@ -106,6 +104,16 @@ h1, h2, h3, p { margin: 0; }
 .dots { display: flex; gap: 8px; margin-bottom: 28px; }
 .dots i { width: 8px; height: 8px; border-radius: 99px; background: #C9CED6; transition: width .4s, background .4s; }
 .dots i.on { width: 28px; background: var(--brand); }
+
+/* what was pasted / photographed, floating over the real screen */
+.bubble, .paper { position: absolute; background: #fff; text-align: left; font-size: calc(var(--w) * .045); line-height: 1.55; box-shadow: 0 .8em 2.4em rgba(17,21,28,.28); transition: transform .7s cubic-bezier(.2,.9,.3,1.1) .2s, opacity .5s .2s; }
+.bubble { left: 7%; right: 18%; bottom: 8%; border-radius: 1.3em 1.3em 1.3em .4em; padding: 1em 1.2em; background: #E9F0FE; }
+.bubble b { display: block; color: var(--brand); font-size: .85em; }
+.paper { left: 14%; right: 14%; top: 14%; padding: 1.5em 1.5em 1.3em; border-radius: 4px; transform: rotate(-4deg); }
+.paper b { display: block; text-align: center; font-size: 1.15em; margin-bottom: .5em; }
+.paper span { display: flex; justify-content: space-between; } .paper i { font-style: normal; font-variant-numeric: tabular-nums; }
+.paper .t { border-top: 1px dashed #b9c0ca; margin-top: .6em; padding-top: .6em; font-weight: 700; font-size: 1.1em; }
+.layer:not(.on) .bubble { transform: translateY(40%); opacity: 0; } .layer:not(.on) .paper { transform: translateY(-40%) rotate(4deg); opacity: 0; }
 
 /* ---------- 3. card ---------- */
 .cardsec { padding: 160px 0; }
@@ -279,9 +287,9 @@ footer nav { display: flex; gap: 20px; }
     </div>
     <div class="phone">
       <div class="screen">
-        <div class="layer on" data-shot="sms"></div>
-        <div class="layer" data-shot="receipt"></div>
-        <div class="layer" data-shot="recurring"></div>
+        <div class="layer on"><img src="/shots/sms.webp" alt="결제 문자를 읽어 금액, 가게, 날짜, 분류가 채워진 입력 화면" width="780" height="1691"><div class="bubble"><b>복사한 결제 문자</b>KB국민카드 승인<br>70,000원 일시불<br>동네 주유소</div></div>
+        <div class="layer"><img src="/shots/receipt.webp" alt="영수증을 촬영하거나 앨범에서 고르는 입력 화면" width="780" height="1691"><div class="paper"><b>동네 마트</b><span>우유<i>2,980</i></span><span>계란<i>6,480</i></span><span>사과<i>9,900</i></span><span class="t">합계<i>19,360</i></span></div></div>
+        <div class="layer"><img src="/shots/recurring.webp" alt="매달 나가는 돈과 반복되는 내역을 모아 보여 주는 화면" width="780" height="1691"></div>
       </div>
     </div>
   </div>
@@ -469,20 +477,6 @@ const THEMES = [
 const row = (name, sub, amt, plus) => `<div class="row"><span class="dot"></span><span class="grow">${name}<br><span class="sm">${sub}</span></span><span class="amt num ${plus ? 'plus' : ''}">${amt}</span></div>`;
 const tabs = '<div class="tabbar"><i></i><i></i><i></i><i></i><i></i></div>';
 const SHOTS = {
-  sms: () => `<div class="ui">
-    <div class="banner"><b>복사한 결제 문자가 있어요</b><br><span style="opacity:.7;font-size:.85em">○○카드 승인 12,000원 동네 식당</span></div>
-    <div class="card"><div class="sm">금액</div><div class="big num">12,000원</div></div>
-    <div class="card">${row('동네 식당', '식비 › 외식', '오늘 12:41')}</div>
-    <div class="btn">저장</div>${tabs}</div>`,
-  receipt: () => `<div class="ui" style="--bg:#16181c;--tx:#fff;--alt:#22252b">
-    <div class="sm">영수증 찍기</div>
-    <div class="card" style="background:#fff;color:#222;margin:0 8%;padding:1.2em;transform:rotate(-2deg);font-size:.85em;line-height:1.9">
-      <b>동네 마트</b><br>우유 ........ 2,980<br>계란 ........ 6,480<br>사과 ........ 9,900<br>──────────<br><b>합계 ...... 19,360</b></div>
-    <div class="btn">19,360원 입력하기</div>${tabs}</div>`,
-  recurring: () => `<div class="ui">
-    <div class="big" style="font-size:1.4em">반복 내역</div>
-    <div class="card">${row('월세', '매달 25일', '-650,000')}${row('영상 구독', '매달 3일', '-13,500')}${row('부모님 용돈', '매달 1일', '-300,000')}${row('월급', '매달 10일', '+3,200,000', 1)}</div>
-    <div class="sm">날짜가 되면 알아서 들어가요</div>${tabs}</div>`,
   shareA: () => `<div class="ui">
     <div class="sm">우리집 가계부</div><div class="big num" style="font-size:1.5em">2,140,000원</div>
     <div>${row('장보기 <span class="chip">나</span>', '식비', '-52,300')}${row('주유 <span class="chip">배우자</span>', '교통', '-70,000')}${row('외식 <span class="chip">나</span>', '식비', '-38,000')}</div>${tabs}</div>`,
