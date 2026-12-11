@@ -13,13 +13,13 @@ a { color: inherit; }
 main { max-width: 760px; margin: 0 auto; padding: 64px 24px 110px; min-height: calc(100vh - 160px); }
 h1 { font-size: clamp(32px, 6vw, 44px); font-weight: 800; letter-spacing: -.035em; line-height: 1.2; margin: 0 0 10px; }
 h2 { font-size: 20px; letter-spacing: -.02em; margin: 44px 0 10px; }
-p { margin: 0 0 8px; } ul { padding-left: 1.2em; margin: 6px 0; } li { margin: 3px 0; }
+p { margin: 0 0 8px; } ul, ol { padding-left: 1.2em; margin: 6px 0; } li { margin: 3px 0; }
 .meta { color: var(--ink2); margin: 0 0 36px; }
 table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 15px; }
 th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; } th { font-weight: 600; background: var(--soft); }
 footer { border-top: 1px solid var(--line); padding: 26px 24px; font-size: 14px; color: var(--ink3); }
 footer div { max-width: 1072px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-footer nav { display: flex; gap: 18px; } footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
+footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; } footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
 /* questions */
 details { border-bottom: 1px solid var(--line); }
 summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-size: 17px; font-weight: 600; }

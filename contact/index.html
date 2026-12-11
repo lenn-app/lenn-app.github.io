@@ -41,12 +41,16 @@
   </form>
   <p class="alt">화면 캡처를 함께 보내고 싶으면 메일로 보내 주세요: <span class="mail">000</span></p>
 </main>
-<footer><div><span>© LENN</span><nav aria-label="하단 메뉴"><a href="/support/">도움말</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a></nav></div></footer>
+<footer><div><span>© LENN</span><nav aria-label="하단 메뉴"><a href="/support/">도움말</a><a href="/contact/">문의</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a></nav></div></footer>
 <script>
 (function () {
   var URL = 'https://swlkhaodpesxzkgoiply.supabase.co/functions/v1/support-request';
   var f = document.getElementById('f'), msg = document.getElementById('msg'), btn = f.querySelector('button');
   var opened = Date.now();
+  if (/[?&]topic=delete(&|$)/.test(location.search)) {
+    f.kind.value = 'account';
+    f.body.value = '계정과 서버에 저장된 데이터를 지워 주세요.\n\n로그인 방법(Apple, Google, 카카오 중 하나): \n로그인에 쓰던 이메일: ';
+  }
   function say(text, cls) { msg.textContent = text; msg.className = cls || ''; }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
