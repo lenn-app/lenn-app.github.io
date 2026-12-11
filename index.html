@@ -140,6 +140,13 @@ h1, h2, h3, p { margin: 0; }
 .tile h3 { font-size: 24px; letter-spacing: -0.02em; }
 .tile p { color: #A3ADBB; margin-top: 8px; line-height: 1.6; }
 /* ---------- report ---------- */
+.searchsec { background: var(--soft); padding: 140px 0 0; overflow: hidden; }
+.searchsec .phone { --w: min(320px, 70vw); justify-self: center; margin-bottom: calc(var(--w) * -.22); }
+.searchsec .chips span { background: #fff; }
+.rstack { display: grid; max-width: 520px; width: 100%; justify-self: center; padding-bottom: 30px; }
+.rstack .phone { --w: min(290px, 60vw); }
+.rstack .rcard .sum { gap: 10px; } .rstack .rcard .sum .v { font-size: clamp(20px, 6vw, 25px); white-space: nowrap; } .rstack .rcard .sum .pp .v { font-size: clamp(15px, 4.4vw, 18px); }
+.rstack .rcard { justify-self: end; width: min(330px, 86%); margin-top: calc(min(290px, 60vw) * -1.02); z-index: 1; }
 .reportsec { padding: 160px 0; overflow: hidden; }
 .rgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
@@ -250,7 +257,7 @@ footer nav { display: flex; gap: 20px; }
   .story .stick, .themes .stick { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 18px; align-content: start; padding-top: 76px; text-align: center; }
   .custom .stick { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 18px; align-content: start; padding-top: 76px; text-align: center; }
   .custom .phone { --w: min(220px, 52vw, 30vh); grid-row: 2; align-self: start; }
-  .rgrid { grid-template-columns: 1fr; gap: 48px; } .reportsec { padding: 110px 0; } .chips { justify-content: center; } .rtext { text-align: center; }
+  .rgrid { grid-template-columns: 1fr; gap: 48px; } .reportsec { padding: 110px 0; } .searchsec { padding: 110px 0 0; } .chips { justify-content: center; } .rtext { text-align: center; }
   .sharepill { right: 8px; }
   .story .phone { --w: min(220px, 52vw, 30vh); grid-row: 2; align-self: start; }
   .themes .phone { --w: min(210px, 50vw, 28vh); } .duo { grid-row: 2; align-self: start; }
@@ -360,15 +367,30 @@ footer nav { display: flex; gap: 20px; }
   </div>
 </section>
 
+<!-- SEARCH -->
+<section class="searchsec">
+  <div class="wrap rgrid">
+    <div class="rtext rv">
+      <div class="eyebrow">검색</div>
+      <h2 class="title" style="font-size:clamp(34px,5vw,60px)">올해 커피값,<br>얼마였을까요?</h2>
+      <p class="lead">가게 이름이나 메모로 찾으면 내역은 물론 합계와 월평균, 달마다 얼마였는지까지 보여 줘요.</p>
+      <div class="chips"><span>기간·분류·계좌로 거르기</span><span>금액으로 찾기</span><span>자주 찾는 조건 저장</span></div>
+    </div>
+    <div class="phone"><div class="screen"><img src="/shots/search.webp" alt="지출 합계와 월별 추이를 보여 주는 검색·통계 화면" width="780" height="1691" loading="lazy"></div></div>
+  </div>
+</section>
+
 <!-- REPORT -->
 <section class="reportsec">
   <div class="wrap rgrid">
     <div class="rtext rv">
       <div class="eyebrow">리포트</div>
       <h2 class="title" style="font-size:clamp(34px,5vw,60px)">여행 경비 정산도<br>한 장으로.</h2>
-      <p class="lead">기간을 고르고 뺄 내역만 해제하면 리포트가 완성돼요. 인원을 넣으면 1인당 금액도 계산해 주고, 이미지로 바로 공유할 수 있어요.</p>
-      <div class="chips"><span>주별·월별 흐름</span><span>두 기간 비교</span><span>요일별 지출</span><span>목표 달성</span></div>
+      <p class="lead">여덟 가지 유형 중에 골라요. 기간을 정하고 뺄 내역만 해제하면 리포트가 완성돼요. 인원을 넣으면 1인당 금액도 계산해 주고, 이미지로 바로 공유할 수 있어요.</p>
+      <div class="chips"><span>두 기간 비교</span><span>카드·결제수단</span><span>고정비 점검</span><span>절약 챌린지</span></div>
     </div>
+    <div class="rstack">
+    <div class="phone rv"><div class="screen"><img src="/shots/report.webp" alt="여덟 가지 리포트 유형과 기간, 인원을 고르는 화면" width="780" height="1691" loading="lazy"></div></div>
     <div class="rcard" id="rcard">
       <div class="top"><div class="t">제주 여행</div><div class="s">3박 4일 · 4명</div></div>
       <div class="body">
@@ -380,6 +402,7 @@ footer nav { display: flex; gap: 20px; }
         <div class="foot">LENN 가계부</div>
       </div>
       <div class="sharepill">카카오톡으로 공유</div>
+    </div>
     </div>
   </div>
 </section>
