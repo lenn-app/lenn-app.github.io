@@ -4,23 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>개인정보처리방침 - LENN 가계부</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
-    background: #f6f7f9; color: #1c1d21; line-height: 1.7; }
-  @media (prefers-color-scheme: dark) { body { background: #111214; color: #eceef2; } table, th, td { border-color: #33363c !important; } }
-  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
-  h1 { font-size: 1.8rem; margin: 0 0 4px; letter-spacing: -0.02em; }
-  h2 { font-size: 1.15rem; margin: 36px 0 8px; }
-  .meta { opacity: 0.65; margin: 0 0 24px; }
-  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.95rem; }
-  th, td { border: 1px solid #d9dce1; padding: 8px 10px; text-align: left; vertical-align: top; }
-  th { font-weight: 600; }
-  ul { padding-left: 1.2em; }
-  a { color: inherit; }
-</style>
+<meta name="description" content="LENN 가계부가 어떤 정보를 왜 처리하고 어떻게 보호하는지 알려 드려요">
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
+<header class="nav">
+  <a class="brand" href="/" aria-label="LENN 가계부 소개">LENN 가계부</a>
+  <nav aria-label="메뉴"><a href="/support/">도움말</a><a href="/contact/">문의</a><a href="/privacy/" aria-current="page">개인정보처리방침</a></nav>
+</header>
 <main>
 <h1>개인정보처리방침</h1>
 <p class="meta">LENN 가계부 · 시행일 0000년 00월 00일</p>
@@ -29,14 +20,14 @@
 <p><strong>요약:</strong> 가계부 내용은 기본적으로 이 휴대폰 안에만 저장돼요. 로그인해서 동기화나 함께 쓰기를 켤 때만 서버에 저장되고, 광고나 추적에는 전혀 쓰지 않아요.</p>
 
 <h2>1. 처리하는 정보와 목적</h2>
-<table>
+<table class="stack">
   <tr><th>언제</th><th>처리하는 정보</th><th>목적</th></tr>
-  <tr><td>로그인할 때 (선택)<br>Apple·Google·카카오</td><td>이메일 주소, 로그인 서비스의 회원 식별값, 닉네임·프로필 사진(카카오, 제공에 동의한 경우)</td><td>계정 확인, 여러 기기에서 같은 가계부 쓰기</td></tr>
-  <tr><td>동기화를 쓸 때 (선택)</td><td>가계부 데이터: 내역(날짜, 금액, 분류, 메모, 거래처, 함께한 사람 이름), 자산·계좌·카드 이름, 예산, 반복 내역, 즐겨찾기, 투자 보유 내역, 리포트, 달력 스티커, 가계부 설정</td><td>백업과 기기 간 동기화</td></tr>
-  <tr><td>함께 쓰기를 쓸 때 (선택)</td><td>참여한 구성원 목록, 내역을 쓴 사람</td><td>가족·배우자와 같은 가계부 함께 쓰기</td></tr>
-  <tr><td>AI 도우미를 켰을 때 (선택)</td><td>카드·은행 알림 문자, 가져오는 표의 앞부분, 분류·거래처 이름. 보내기 전에 앱이 이름, 카드·계좌 번호, 잔액을 가려요. 계정별 하루 사용 횟수도 기록해요.</td><td>자동으로 읽지 못한 문자와 표를 정리하고 분류 추천하기</td></tr>
-  <tr id="inquiry"><td>문의할 때<br>(홈페이지·앱)</td><td>답장 받을 이메일, 문의 종류와 내용, 휴대폰 기종·OS 버전(적은 경우). 스팸을 막으려고 접속 IP를 되돌릴 수 없는 값으로 바꿔 함께 저장해요.</td><td>문의에 답하기, 같은 곳에서 문의가 지나치게 많이 오는 것 막기</td></tr>
-  <tr><td>앱에 오류가 났을 때</td><td>오류 내용, 오류가 난 화면, 기기 종류, OS·앱 버전. 화면 녹화, 스크린샷, 이름이나 계정 정보는 보내지 않고, 긴 숫자(금액·계좌번호)는 가려서 보내요.</td><td>오류 원인을 찾아 고치기</td></tr>
+  <tr><td data-l="언제">로그인할 때 (선택)<br>Apple·Google·카카오</td><td data-l="처리하는 정보">이메일 주소, 로그인 서비스의 회원 식별값, 닉네임·프로필 사진(카카오, 제공에 동의한 경우)</td><td data-l="목적">계정 확인, 여러 기기에서 같은 가계부 쓰기</td></tr>
+  <tr><td data-l="언제">동기화를 쓸 때 (선택)</td><td data-l="처리하는 정보">가계부 데이터: 내역(날짜, 금액, 분류, 메모, 거래처, 함께한 사람 이름), 자산·계좌·카드 이름, 예산, 반복 내역, 즐겨찾기, 투자 보유 내역, 리포트, 달력 스티커, 가계부 설정</td><td data-l="목적">백업과 기기 간 동기화</td></tr>
+  <tr><td data-l="언제">함께 쓰기를 쓸 때 (선택)</td><td data-l="처리하는 정보">참여한 구성원 목록, 내역을 쓴 사람</td><td data-l="목적">가족·배우자와 같은 가계부 함께 쓰기</td></tr>
+  <tr><td data-l="언제">AI 도우미를 켰을 때 (선택)</td><td data-l="처리하는 정보">카드·은행 알림 문자, 가져오는 표의 앞부분, 분류·거래처 이름. 보내기 전에 앱이 이름, 카드·계좌 번호, 잔액을 가려요. 계정별 하루 사용 횟수도 기록해요.</td><td data-l="목적">자동으로 읽지 못한 문자와 표를 정리하고 분류 추천하기</td></tr>
+  <tr id="inquiry"><td data-l="언제">문의할 때<br>(홈페이지·앱)</td><td data-l="처리하는 정보">답장 받을 이메일, 문의 종류와 내용, 휴대폰 기종·OS 버전(적은 경우). 스팸을 막으려고 접속 IP를 되돌릴 수 없는 값으로 바꿔 함께 저장해요.</td><td data-l="목적">문의에 답하기, 같은 곳에서 문의가 지나치게 많이 오는 것 막기</td></tr>
+  <tr><td data-l="언제">앱에 오류가 났을 때</td><td data-l="처리하는 정보">오류 내용, 오류가 난 화면, 기기 종류, OS·앱 버전. 화면 녹화, 스크린샷, 이름이나 계정 정보는 보내지 않고, 긴 숫자(금액·계좌번호)는 가려서 보내요.</td><td data-l="목적">오류 원인을 찾아 고치기</td></tr>
 </table>
 <p>로그인하지 않으면 운영자는 위 정보 중 오류 정보 외에는 아무것도 받지 않아요.</p>
 
@@ -66,11 +57,11 @@
 
 <h2>5. 처리 위탁과 국외 이전</h2>
 <p>앱을 운영하기 위해 아래 업체에 정보 처리를 맡겨요. 정보는 암호화된 통신(HTTPS)으로 보내요.</p>
-<table>
+<table class="stack">
   <tr><th>받는 곳</th><th>맡기는 일</th><th>보내는 정보</th><th>위치</th><th>보유 기간</th></tr>
-  <tr><td>Supabase Inc.</td><td>계정, 동기화 서버</td><td>1번의 로그인·동기화·함께 쓰기·문의 정보</td><td>대한민국 (서울)</td><td>회원 탈퇴 시까지 (문의 기록은 3년)</td></tr>
-  <tr><td>Anthropic, PBC</td><td>AI 도우미 처리</td><td>1번의 AI 도우미 정보 (가린 내용)</td><td>미국</td><td>AI 학습에 쓰지 않고, Anthropic의 보관 정책에 따라 최대 30일 안에 지워요. 운영자 서버에는 내용을 저장하지 않아요</td></tr>
-  <tr><td>Functional Software, Inc. (Sentry)</td><td>오류 분석</td><td>1번의 오류 정보</td><td>미국</td><td>최대 90일</td></tr>
+  <tr><td data-l="받는 곳">Supabase Inc.</td><td data-l="맡기는 일">계정, 동기화 서버</td><td data-l="보내는 정보">1번의 로그인·동기화·함께 쓰기·문의 정보</td><td data-l="위치">대한민국 (서울)</td><td data-l="보유 기간">회원 탈퇴 시까지 (문의 기록은 3년)</td></tr>
+  <tr><td data-l="받는 곳">Anthropic, PBC</td><td data-l="맡기는 일">AI 도우미 처리</td><td data-l="보내는 정보">1번의 AI 도우미 정보 (가린 내용)</td><td data-l="위치">미국</td><td data-l="보유 기간">AI 학습에 쓰지 않고, Anthropic의 보관 정책에 따라 최대 30일 안에 지워요. 운영자 서버에는 내용을 저장하지 않아요</td></tr>
+  <tr><td data-l="받는 곳">Functional Software, Inc. (Sentry)</td><td data-l="맡기는 일">오류 분석</td><td data-l="보내는 정보">1번의 오류 정보</td><td data-l="위치">미국</td><td data-l="보유 기간">최대 90일</td></tr>
 </table>
 <p>국외로 보내는 시점은 각 기능을 쓸 때예요. AI 도우미는 처음에 꺼져 있고, 켠 경우에만 미국으로 보내요. 오류 정보는 개인을 알아볼 수 없는 형태로 보내요.</p>
 <p>로그인할 때는 Apple, Google, 카카오의 로그인 화면을 거쳐요. 이 회사들이 처리하는 정보는 각 회사의 개인정보처리방침을 따라요.</p>
@@ -113,5 +104,6 @@
 <h2>11. 방침이 바뀔 때</h2>
 <p>이 방침이 바뀌면 시행 7일 전에 이 페이지와 앱에서 알려 드려요. 중요한 변경은 30일 전에 알려 드려요.</p>
 </main>
+<footer><div><span>© LENN</span><nav aria-label="하단 메뉴"><a href="/support/">도움말</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a></nav></div></footer>
 </body>
 </html>

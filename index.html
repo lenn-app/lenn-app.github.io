@@ -34,12 +34,11 @@ h1, h2, h3, p { margin: 0; }
 .nav { position: fixed; inset: 0 0 auto 0; z-index: 50; height: 52px; display: flex; align-items: center; justify-content: space-between;
   padding: 0 max(20px, env(safe-area-inset-left)); background: rgba(255,255,255,0.72);
   backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,0.06); }
-.nav b { font-size: 17px; letter-spacing: -0.02em; }
+.nav .brand { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; } .nav { white-space: nowrap; gap: 12px; } .nav nav a { padding: 12px 0; }
 .nav nav { display: flex; gap: 22px; font-size: 14px; color: var(--ink2); }
 .nav nav a:hover { color: var(--ink); }
 .nav { transition: background .3s, color .3s, border-color .3s; }
 .nav.dark { background: rgba(14,17,22,0.72); color: #fff; border-bottom-color: rgba(255,255,255,0.08); }
-.nav nav [aria-current] { color: var(--ink); font-weight: 600; } .nav.dark nav [aria-current] { color: #fff; }
 .toc { position: fixed; z-index: 40; top: 62px; left: 12px; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .3s, transform .3s, visibility .3s; }
 .toc.show { opacity: 1; visibility: visible; transform: none; }
 .toc button { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 13px; border: 1px solid rgba(17,21,28,.07); border-radius: 99px; background: rgba(255,255,255,.8); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; position: relative; }
@@ -271,7 +270,7 @@ footer nav { display: flex; gap: 20px; }
 
 /* ---------- mobile ---------- */
 @media (max-width: 820px) {
-  .nav nav { gap: 16px; font-size: 13px; }
+  .nav nav { gap: 15px; font-size: 13px; }
   .story .stick, .themes .stick { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 18px; align-content: start; padding-top: 76px; text-align: center; }
   .custom .stick { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 18px; align-content: start; padding-top: 76px; text-align: center; }
   .custom .phone { --w: min(220px, 52vw, 30vh); grid-row: 2; align-self: start; }
@@ -300,6 +299,7 @@ footer nav { display: flex; gap: 20px; }
 }
 
 /* ---------- reduced motion ---------- */
+@media (max-width: 345px) { .nav { padding: 0 12px; } .nav .brand { font-size: 15px; } .nav nav { gap: 10px; font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) {
   .rv, .step, .layer { transition: none !important; }
   .decor i, .scroll-hint svg { animation: none; }
@@ -310,8 +310,8 @@ footer nav { display: flex; gap: 20px; }
 <body>
 
 <header class="nav">
-  <b>LENN 가계부</b>
-  <nav aria-label="메뉴"><a href="/" aria-current="page">소개</a><a href="/support/">도움말·문의</a></nav>
+  <a class="brand" href="/" aria-label="LENN 가계부 소개">LENN 가계부</a>
+  <nav aria-label="메뉴"><a href="/support/">도움말</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a></nav>
 </header>
 
 <!-- where you are on this page: a pill that opens the list; on wide screens the list itself -->
@@ -575,7 +575,7 @@ footer nav { display: flex; gap: 20px; }
 <footer>
   <div class="wrap">
     <span>© LENN</span>
-    <nav><a href="/privacy/">개인정보처리방침</a><a href="/support/">도움말·문의</a></nav>
+    <nav aria-label="하단 메뉴"><a href="/support/">도움말</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a></nav>
   </div>
 </footer>
 
