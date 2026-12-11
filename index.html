@@ -39,6 +39,24 @@ h1, h2, h3, p { margin: 0; }
 .nav nav a:hover { color: var(--ink); }
 .nav { transition: background .3s, color .3s, border-color .3s; }
 .nav.dark { background: rgba(14,17,22,0.72); color: #fff; border-bottom-color: rgba(255,255,255,0.08); }
+.nav nav [aria-current] { color: var(--ink); font-weight: 600; } .nav.dark nav [aria-current] { color: #fff; }
+.toc { position: fixed; z-index: 40; top: 62px; left: 12px; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .3s, transform .3s, visibility .3s; }
+.toc.show { opacity: 1; visibility: visible; transform: none; }
+.toc button { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 13px; border: 1px solid rgba(17,21,28,.07); border-radius: 99px; background: rgba(255,255,255,.8); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; position: relative; }
+.toc button::before { content: ""; position: absolute; inset: -6px; } /* finger-sized target */
+.toc button svg { transition: transform .25s; } .toc.open button svg { transform: rotate(180deg); }
+.toc .list { position: absolute; top: 42px; left: 0; width: 168px; padding: 8px; border-radius: 18px; background: #fff; box-shadow: 0 16px 50px rgba(17,21,28,.18); display: grid; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s, transform .2s, visibility .2s; }
+.toc.open .list { opacity: 1; visibility: visible; transform: none; }
+.toc small { padding: 9px 12px 4px; font-size: 12px; color: var(--ink3); }
+.toc a { padding: 9px 12px; border-radius: 11px; font-size: 15px; color: var(--ink2); } .toc a:hover { color: var(--ink); background: var(--soft); }
+.toc a.on { color: var(--brand); font-weight: 700; }
+.toc.dark button { background: rgba(30,35,44,.8); border-color: rgba(255,255,255,.1); color: #fff; }
+@media (min-width: 1480px) {
+  .toc { top: 84px; left: 28px; } .toc button { display: none; }
+  .toc .list { position: static; width: auto; padding: 0; background: none; box-shadow: none; opacity: 1; visibility: inherit; transform: none; }
+  .toc small { padding: 12px 0 4px; } .toc a { padding: 5px 0; font-size: 14px; } .toc a:hover { background: none; }
+  .toc.dark a { color: #A3ADBB; } .toc.dark a:hover { color: #fff; } .toc.dark a.on { color: #7FA8FF; } .toc.dark small { color: #6F7988; }
+}
 .nav.dark nav { color: #A3ADBB; } .nav.dark nav a:hover { color: #fff; }
 
 /* ---------- shared section text ---------- */
@@ -293,8 +311,19 @@ footer nav { display: flex; gap: 20px; }
 
 <header class="nav">
   <b>LENN 가계부</b>
-  <nav><a href="#features">기능</a><a href="#design">꾸미기</a><a href="/support/">도움말</a></nav>
+  <nav aria-label="메뉴"><a href="/" aria-current="page">소개</a><a href="/support/">도움말·문의</a></nav>
 </header>
+
+<!-- where you are on this page: a pill that opens the list; on wide screens the list itself -->
+<nav class="toc" id="toc" aria-label="이 페이지 목차">
+  <button type="button" id="tocBtn" aria-expanded="false" aria-controls="tocList"><span id="tocNow">빠른 입력</span><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
+  <div class="list" id="tocList">
+    <small>기능</small>
+    <a href="#features">빠른 입력</a><a href="#cards">카드 실적</a><a href="#dark">예산과 통계</a><a href="#search">검색</a><a href="#report">리포트</a><a href="#share">함께 쓰기</a>
+    <small>꾸미기</small>
+    <a href="#design">테마</a><a href="#layout">화면 구성</a><a href="#fontsec">글꼴</a>
+  </div>
+</nav>
 
 <!-- HERO -->
 <section class="hero" data-scrub="hero">
@@ -333,7 +362,7 @@ footer nav { display: flex; gap: 20px; }
 </section>
 
 <!-- CARDS -->
-<section class="cardsec">
+<section class="cardsec" id="cards">
   <div class="wrap">
     <div class="center rv">
       <div class="eyebrow">카드</div>
@@ -368,7 +397,7 @@ footer nav { display: flex; gap: 20px; }
 </section>
 
 <!-- SEARCH -->
-<section class="searchsec">
+<section class="searchsec" id="search">
   <div class="wrap rgrid">
     <div class="rtext rv">
       <div class="eyebrow">검색</div>
@@ -381,7 +410,7 @@ footer nav { display: flex; gap: 20px; }
 </section>
 
 <!-- REPORT -->
-<section class="reportsec">
+<section class="reportsec" id="report">
   <div class="wrap rgrid">
     <div class="rtext rv">
       <div class="eyebrow">리포트</div>
@@ -408,7 +437,7 @@ footer nav { display: flex; gap: 20px; }
 </section>
 
 <!-- SHARING -->
-<section class="share" data-scrub="share">
+<section class="share" id="share" data-scrub="share">
   <div class="stick">
     <div class="center wrap">
       <div class="eyebrow">함께 쓰기</div>
@@ -440,7 +469,7 @@ footer nav { display: flex; gap: 20px; }
   </div>
 </section>
 
-<section class="custom" data-scrub="custom">
+<section class="custom" id="layout" data-scrub="custom">
   <div class="stick">
     <div>
       <div class="eyebrow">화면 구성</div>
@@ -635,6 +664,24 @@ new IntersectionObserver(([e]) => {
   if (e.isIntersecting && !fontPicked && !reduce) fontTimer = setInterval(() => setFont((fontAt + 1) % FONTS.length), 1800);
 }, { threshold: 0.3 }).observe(document.getElementById('fontsec'));
 
+/* ---------- page contents, top left ---------- */
+const toc = document.getElementById('toc'), tocBtn = document.getElementById('tocBtn'), tocNow = document.getElementById('tocNow');
+const tocLinks = [...toc.querySelectorAll('a')].map((a) => ({ a, sec: document.querySelector(a.getAttribute('href')) }));
+const openToc = (on) => { toc.classList.toggle('open', on); tocBtn.setAttribute('aria-expanded', on); };
+tocBtn.onclick = () => openToc(!toc.classList.contains('open'));
+tocLinks.forEach(({ a }) => a.addEventListener('click', () => openToc(false)));
+document.addEventListener('click', (e) => { if (!toc.contains(e.target)) openToc(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && toc.classList.contains('open')) { openToc(false); tocBtn.focus(); } });
+let tocOn = null;
+function frameToc() {
+  const mid = innerHeight * 0.45;
+  const past = tocLinks.filter((l) => l.sec.getBoundingClientRect().top <= mid), cur = past[past.length - 1];
+  // Only among the features: not over the opening, nor from the privacy part down.
+  const show = !!cur && document.querySelector('.priv').getBoundingClientRect().top > mid;
+  toc.classList.toggle('show', show); if (!show) openToc(false);
+  if (cur && cur !== tocOn) { tocOn = cur; tocLinks.forEach((l) => { l.a.classList.toggle('on', l === cur); if (l === cur) l.a.setAttribute('aria-current', 'true'); else l.a.removeAttribute('aria-current'); }); tocNow.textContent = cur.a.textContent; }
+}
+
 /* ---------- per-item switches: play by themselves until someone touches one ---------- */
 const sws = [...document.querySelectorAll('#switches button')];
 const setSw = (b, on) => { b.setAttribute('aria-checked', on); document.querySelectorAll(`#mix [data-on="${b.dataset.k}"]`).forEach((el) => el.classList.toggle('on', on)); };
@@ -668,7 +715,7 @@ function frame() {
   const rise = clamp(ph * 1.4), land = heroPhone.offsetTop - (innerHeight + 52 - heroPhone.offsetHeight) / 2 + 26;
   heroPhone.style.transform = `translate(-50%, ${-rise * land}px) scale(${0.9 + rise * 0.1})`;
   hint.style.opacity = ph > 0.03 ? 0 : 1; hint.style.pointerEvents = ph > 0.03 ? 'none' : '';
-  const dr = dark.getBoundingClientRect(); nav.classList.toggle('dark', dr.top < 52 && dr.bottom > 52);
+  const dr = dark.getBoundingClientRect(); nav.classList.toggle('dark', dr.top < 52 && dr.bottom > 52); toc.classList.toggle('dark', dr.top < 84 && dr.bottom > 84); frameToc();
 
   // story: one step per third
   const st = Math.min(2, Math.floor(progress(S.story) * 3));
