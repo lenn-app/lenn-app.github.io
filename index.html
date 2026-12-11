@@ -90,9 +90,9 @@ h1, h2, h3, p { margin: 0; }
 .hero h1 .g { background: linear-gradient(90deg, #1B64DA, #6A5CF0 45%, #F2789A); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero .lead { margin-top: 22px; }
 .hero .phone { position: absolute; left: 50%; top: 80vh; top: 80svh; /* peeks in, so the page visibly goes on */ --w: min(320px, 72vw, 34vh); will-change: transform; }
-.scroll-hint { position: absolute; z-index: 2; top: calc(80vh - 62px); top: calc(80svh - 62px); /* svh: stays clear of the phone browser's bottom bar */ left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 99px; background: var(--brand); color: #fff; font: inherit; font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; box-shadow: 0 8px 24px rgba(27,100,218,.28); transition: opacity .3s; }
+.scroll-hint { position: absolute; z-index: 2; top: calc(80vh - 64px); top: calc(80svh - 64px); /* svh: stays clear of the phone browser's bottom bar */ left: 50%; margin-left: -24px; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: var(--ink3); display: grid; place-items: center; cursor: pointer; transition: opacity .3s; }
 .scroll-hint svg { animation: nudge 1.5s ease-in-out infinite; }
-@keyframes nudge { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(4px); } }
+@keyframes nudge { 0%, 100% { transform: translateY(-6px); } 50% { transform: translateY(6px); } }
 
 /* ---------- 2. story (sticky phone + steps) ---------- */
 .story { height: 340vh; position: relative; background: var(--soft); }
@@ -271,7 +271,7 @@ footer nav { display: flex; gap: 20px; }
     <div class="phone" id="heroPhone">
       <div class="screen"><img src="/shots/home.webp" alt="LENN 가계부의 달력 화면" width="780" height="1691"></div>
     </div>
-    <button class="scroll-hint" id="hint" type="button">아래로 내려 보세요<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
+    <button class="scroll-hint" id="hint" type="button" aria-label="아래로 내려 보기"><svg width="30" height="30" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
   </div>
 </section>
 
