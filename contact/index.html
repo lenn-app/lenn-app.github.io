@@ -56,7 +56,7 @@
     var d = new FormData(f);
     var email = String(d.get('email') || '').trim(), body = String(d.get('body') || '').trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return say('이메일 주소를 확인해 주세요.', 'err');
-    if (body.length < 5) return say('문의 내용을 조금 더 적어 주세요.', 'err');
+    if (Array.from(body).length < 5) return say('문의 내용을 조금 더 적어 주세요.', 'err');
     if (!d.get('agree')) return say('이메일과 문의 내용을 받는 데 동의해 주세요.', 'err');
     btn.disabled = true; say('보내는 중이에요…');
     fetch(URL, {
