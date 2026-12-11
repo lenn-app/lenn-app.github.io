@@ -30,6 +30,8 @@ details[open] summary::after { transform: rotate(-135deg); margin-top: 6px; }
 .more { margin-top: 44px; background: var(--soft); border-radius: 20px; padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .more b { display: block; font-size: 18px; } .more span { color: var(--ink2); font-size: 15px; }
 .btn { display: inline-block; text-decoration: none; background: var(--brand); color: #fff; font-weight: 700; border-radius: 12px; padding: 11px 20px; }
+/* notices: newest first, the date under the title */
+summary time { display: block; font-size: 14px; font-weight: 400; color: var(--ink3); }
 /* inquiry form */
 form { display: grid; gap: 20px; }
 label { display: grid; gap: 7px; font-weight: 600; font-size: 15px; } .opt { font-weight: 400; color: var(--ink3); }
