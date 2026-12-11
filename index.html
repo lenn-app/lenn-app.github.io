@@ -165,9 +165,9 @@ h1, h2, h3, p { margin: 0; }
 .rcard.in .sharepill { opacity: 1; transform: scale(1); }
 
 /* ---------- customize ---------- */
-.custom { height: 440vh; position: relative; background: var(--soft); }
+.custom { height: 320vh; position: relative; background: var(--soft); }
 .pills { display: inline-flex; max-width: 100%; background: #E6E9ED; border-radius: 99px; padding: 4px; margin-top: 30px; }
-.pills span { padding: 9px 16px; white-space: nowrap; border-radius: 99px; font-weight: 600; font-size: 15px; color: var(--ink3); transition: background .35s, color .35s, box-shadow .35s; }
+.pills span { padding: 9px 24px; white-space: nowrap; border-radius: 99px; font-weight: 600; font-size: 15px; color: var(--ink3); transition: background .35s, color .35s, box-shadow .35s; }
 .pills span.on { background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
 .custom .chips span { background: #fff; }
 .mcap { margin-top: 14px; color: var(--ink2); font-size: 17px; min-height: 1.6em; }
@@ -241,7 +241,7 @@ footer nav { display: flex; gap: 20px; }
   .custom .chips, .custom .lead { display: none; }
   .custom .pills { margin-top: 18px; } .mcap { font-size: 16px; margin-top: 10px; }
   .fsample { min-height: 2.7em; }
-  .pills span { padding: 8px 11px; font-size: 14px; }
+  .pills span { padding: 8px 20px; font-size: 14px; }
   .tdesc { font-size: 16px; margin-top: 8px; }
   .pair { gap: 14px; }
 }
@@ -393,19 +393,17 @@ footer nav { display: flex; gap: 20px; }
   <div class="stick">
     <div>
       <div class="eyebrow">화면 구성</div>
-      <h2 class="title" style="font-size:clamp(34px,5vw,60px)">보고 싶은 대로<br>보여 줘요.</h2>
-      <p class="lead">같은 내역도 내가 편한 모습으로. 필요한 칸만 남기고 순서도 바꿔요.</p>
-      <div class="pills" id="pills"><span class="on">달력</span><span>주간</span><span>날짜별</span><span>요약</span><span>다크</span></div>
+      <h2 class="title" style="font-size:clamp(34px,5vw,60px)">보고 싶은 만큼만<br>보여 줘요.</h2>
+      <p class="lead">간단하게도, 자세하게도. 모드를 고른 뒤 칸을 하나씩 넣고 뺄 수도 있어요.</p>
+      <div class="pills" id="pills"><span class="on">간단</span><span>기본</span><span>상세</span></div>
       <div class="mcap" id="mcap"></div>
-      <div class="chips"><span>간단·기본·상세 모드</span><span>탭 순서 바꾸기</span><span>칸 넣고 빼기</span><span>아이콘 모음 6가지</span></div>
+      <div class="chips"><span>칸 넣고 빼기</span><span>탭 순서 바꾸기</span><span>달력·주간·날짜별 보기</span><span>다크 모드</span><span>아이콘 모음 6가지</span></div>
     </div>
     <div class="phone">
       <div class="screen">
-        <div class="layer on"><img src="/shots/home.webp" alt="한 달 달력으로 보는 화면" width="780" height="1691" loading="lazy"></div>
-        <div class="layer"><img src="/shots/week.webp" alt="한 주를 하루씩 칸으로 보는 화면" width="780" height="1691" loading="lazy"></div>
-        <div class="layer"><img src="/shots/list.webp" alt="내역을 날짜별로 보는 화면" width="780" height="1691" loading="lazy"></div>
-        <div class="layer"><img src="/shots/summary.webp" alt="하루를 한 줄로 요약해 보는 화면" width="780" height="1691" loading="lazy"></div>
-        <div class="layer"><img src="/shots/dark.webp" alt="다크 모드 달력 화면" width="780" height="1691" loading="lazy"></div>
+        <div class="layer on"><img src="/shots/mode-light.webp" alt="간단 모드: 이번 달 지출과 달력만 보이는 화면" width="780" height="1691" loading="lazy"></div>
+        <div class="layer"><img src="/shots/mode-standard.webp" alt="기본 모드: 수입과 저축, 예정 표시가 더해진 화면" width="780" height="1691" loading="lazy"></div>
+        <div class="layer"><img src="/shots/mode-detailed.webp" alt="상세 모드: 예산과 다가오는 결제까지 보이는 화면" width="780" height="1691" loading="lazy"></div>
       </div>
     </div>
   </div>
@@ -561,7 +559,7 @@ const shareL = document.getElementById('shareL'), shareR = document.getElementBy
 const stage = document.getElementById('themeStage'), tName = document.getElementById('themeName'), tDesc = document.getElementById('themeDesc'),
   tEyebrow = document.getElementById('themeEyebrow');
 const pills = [...document.querySelectorAll('#pills span')], mcap = document.getElementById('mcap'), mLayers = [...document.querySelectorAll('.custom .layer')];
-const MCAP = ['한 달을 달력으로 한눈에', '하루하루를 카드로 나눠서', '무엇에 썼는지 하나하나', '하루를 한 줄로 짧게', '밤에는 눈이 편한 어두운 화면으로'];
+const MCAP = ['이번 달 지출과 달력만 깔끔하게', '수입과 저축, 결제 예정일까지', '예산과 다가오는 결제도 한 화면에'];
 const rcard = document.getElementById('rcard'); io.observe(rcard);
 let lastStep = -1, lastTheme = -1, lastMode = -1;
 
@@ -584,8 +582,8 @@ function frame() {
     layers.forEach((l, i) => l.classList.toggle('on', i === st));
   }
 
-  // layout: 달력 → 주간 → 날짜별 → 요약 → 다크
-  const mi = Math.min(4, Math.floor(progress(S.custom) * 5));
+  // layout mode: 간단 → 기본 → 상세
+  const mi = Math.min(2, Math.floor(progress(S.custom) * 3));
   if (mi !== lastMode) {
     lastMode = mi;
     pills.forEach((el, i) => el.classList.toggle('on', i === mi));
