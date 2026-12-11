@@ -169,7 +169,27 @@ h1, h2, h3, p { margin: 0; }
 .pills { display: inline-flex; max-width: 100%; background: #E6E9ED; border-radius: 99px; padding: 4px; margin-top: 30px; }
 .pills span { padding: 9px 24px; white-space: nowrap; border-radius: 99px; font-weight: 600; font-size: 15px; color: var(--ink3); transition: background .35s, color .35s, box-shadow .35s; }
 .pills span.on { background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
-.custom .chips span { background: #fff; }
+.custom .chips span, .mixsec .chips span { background: #fff; }
+/* per-item switches: the real captures cut into slices that fold in and out */
+.mixsec { background: var(--soft); padding: 90px 0 150px; }
+.mixgrid { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "h p" "s p"; column-gap: 40px; row-gap: 30px; }
+.mixhead { grid-area: h; align-self: end; } .mixside { grid-area: s; align-self: start; }
+.mixsec .phone { grid-area: p; place-self: center; --w: min(310px, 38vh); }
+.mix img { height: auto; }
+.sw2 { position: relative; } .sw2 [data-on] { position: absolute; inset: 0; }
+.mix [data-on] { opacity: 0; transition: opacity .35s, grid-template-rows .45s cubic-bezier(.2,.8,.2,1); }
+.mix [data-on].on { opacity: 1; }
+.fold { display: grid; grid-template-rows: 0fr; } .fold.on { grid-template-rows: 1fr; } .fold > div { overflow: hidden; min-height: 0; }
+.screen .mfab { position: absolute; width: 20.36%; left: 78.88%; top: 80.6%; mix-blend-mode: multiply; }
+.screen .mtabs { position: absolute; left: 0; bottom: 0; width: 100%; }
+.switches { background: #fff; border-radius: 20px; padding: 6px 20px; max-width: 420px; }
+.switches button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 0; border: 0; border-top: 1px solid #EEF0F3; background: none; font: inherit; font-size: 14px; color: var(--ink3); text-align: left; cursor: pointer; }
+.switches button:first-child { border-top: 0; }
+.switches b { display: block; font-size: 17px; font-weight: 600; color: var(--ink); }
+.switches i { flex: none; width: 50px; height: 30px; border-radius: 99px; background: #D5D9DF; position: relative; transition: background .25s; }
+.switches i::after { content: ""; position: absolute; width: 26px; height: 26px; left: 2px; top: 2px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.2); transition: transform .25s; }
+.switches [aria-checked="true"] i { background: var(--brand); } .switches [aria-checked="true"] i::after { transform: translateX(20px); }
+.mixnote { margin: 24px 0 0; color: var(--ink2); font-size: 16px; } .mixside .chips { margin-top: 12px; }
 .mcap { margin-top: 14px; color: var(--ink2); font-size: 17px; min-height: 1.6em; }
 
 /* ---------- 5. sharing ---------- */
@@ -239,6 +259,9 @@ footer nav { display: flex; gap: 20px; }
   .cardgrid, .tiles, .shots3, .pgrid { grid-template-columns: 1fr; gap: 28px; }
   .cardsec, .statsec, .priv, .fontsec { padding: 110px 0; }
   .custom .chips, .custom .lead { display: none; }
+  .mixsec { padding: 60px 0 100px; } .mixgrid { grid-template-columns: 1fr; grid-template-areas: "h" "p" "s"; row-gap: 22px; text-align: center; }
+  .mixsec .phone { --w: min(220px, 56vw, 48svh / 2.086); } .mixhead .lead { margin-top: 10px; }
+  .switches { margin: 0 auto; padding: 2px 18px; } .switches button { padding: 10px 0; font-size: 13px; } .switches b { font-size: 16px; }
   .custom .pills { margin-top: 18px; } .mcap { font-size: 16px; margin-top: 10px; }
   .fsample { min-height: 2.7em; }
   .pills span { padding: 8px 20px; font-size: 14px; }
@@ -409,6 +432,36 @@ footer nav { display: flex; gap: 20px; }
   </div>
 </section>
 
+<section class="mixsec" id="mixsec">
+  <div class="wrap mixgrid">
+    <div class="mixhead">
+      <div class="eyebrow">하나하나 선택</div>
+      <h2 class="title" style="font-size:clamp(34px,5vw,60px)">켜고 끄는 것도<br>내 마음대로.</h2>
+      <p class="lead">스위치를 직접 눌러 보세요.</p>
+    </div>
+    <div class="phone">
+      <div class="screen mix" id="mix" role="img" aria-label="스위치에 따라 칸이 늘고 주는 가계부 화면">
+        <img src="/shots/mix/head.webp" alt="" width="780" height="265">
+        <div class="sw2"><img src="/shots/mix/sum-brief.webp" alt="" width="780" height="126"><img data-on="sum" src="/shots/mix/sum-full.webp" alt="" width="780" height="126"></div>
+        <div class="fold" data-on="sum"><div><img src="/shots/mix/note.webp" alt="" width="780" height="49"></div></div>
+        <div class="sw2"><img src="/shots/mix/cal.webp" alt="" width="780" height="820"><img data-on="cal" src="/shots/mix/cal-dots.webp" alt="" width="780" height="820"></div>
+        <div class="fold" data-on="cal"><div><img src="/shots/mix/legend.webp" alt="" width="780" height="50"></div></div>
+        <div class="fold" data-on="budget"><div><img src="/shots/mix/budget.webp" alt="" width="780" height="212"></div></div>
+        <img class="mfab" src="/shots/mix/fab.webp" alt="" width="159" height="139"><img class="mtabs" src="/shots/mix/tabs.webp" alt="" width="780" height="176">
+      </div>
+    </div>
+    <div class="mixside">
+      <div class="switches" id="switches">
+        <button type="button" role="switch" aria-checked="false" data-k="sum"><span><b>요약 카드 자세히</b>수입과 저축, 한 줄 안내까지</span><i></i></button>
+        <button type="button" role="switch" aria-checked="false" data-k="cal"><span><b>달력 일정</b>할부와 반복 내역, 결제일을 점으로</span><i></i></button>
+        <button type="button" role="switch" aria-checked="false" data-k="budget"><span><b>예산</b>남은 예산과 오늘 더 써도 되는 돈</span><i></i></button>
+      </div>
+      <p class="mixnote">통계, 카드, 자산 화면도 이렇게 골라요.</p>
+      <div class="chips"><span>지난달 비교</span><span>카드 실적 막대</span><span>그래프 위 숫자</span><span>분류 아이콘</span><span>탭 이름</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="fontsec" id="fontsec">
   <div class="wrap">
     <div class="rv">
@@ -547,6 +600,16 @@ new IntersectionObserver(([e]) => {
   clearInterval(fontTimer);
   if (e.isIntersecting && !fontPicked && !reduce) fontTimer = setInterval(() => setFont((fontAt + 1) % FONTS.length), 1800);
 }, { threshold: 0.3 }).observe(document.getElementById('fontsec'));
+
+/* ---------- per-item switches: play by themselves until someone touches one ---------- */
+const sws = [...document.querySelectorAll('#switches button')];
+const setSw = (b, on) => { b.setAttribute('aria-checked', on); document.querySelectorAll(`#mix [data-on="${b.dataset.k}"]`).forEach((el) => el.classList.toggle('on', on)); };
+let mixTimer = 0, mixTouched = reduce, mixStep = 0;
+sws.forEach((b) => b.onclick = () => { mixTouched = true; clearInterval(mixTimer); setSw(b, b.getAttribute('aria-checked') !== 'true'); });
+new IntersectionObserver(([e]) => {
+  clearInterval(mixTimer);
+  if (e.isIntersecting && !mixTouched) mixTimer = setInterval(() => { const b = sws[mixStep % 3]; setSw(b, mixStep % 6 < 3); mixStep++; }, 1300);
+}, { threshold: .4 }).observe(document.getElementById('mix'));
 
 /* ---------- scroll-scrubbed sections ---------- */
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
