@@ -188,8 +188,12 @@ h1, h2, h3, p { margin: 0; }
 .switches b { display: block; font-size: 17px; font-weight: 600; color: var(--ink); }
 .switches i { flex: none; width: 50px; height: 30px; border-radius: 99px; background: #D5D9DF; position: relative; transition: background .25s; }
 .switches i::after { content: ""; position: absolute; width: 26px; height: 26px; left: 2px; top: 2px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.2); transition: transform .25s; }
-.switches [aria-checked="true"] i { background: var(--brand); } .switches [aria-checked="true"] i::after { transform: translateX(20px); }
-.mixnote { margin: 24px 0 0; color: var(--ink2); font-size: 16px; } .mixside .chips { margin-top: 12px; }
+.switches [aria-checked="true"] i { background: #65C466; } .switches [aria-checked="true"] i::after { transform: translateX(20px); }
+.setcards { display: grid; grid-template-columns: repeat(2, minmax(0, 400px)); justify-content: center; align-items: start; gap: 48px; margin-top: 130px; }
+.setcards figure { margin: 0; } .setcards figcaption { text-align: center; color: var(--ink2); font-size: 16px; margin-bottom: 22px; }
+.setcards b { display: block; color: var(--ink); font-size: 24px; letter-spacing: -.02em; margin-bottom: 4px; }
+.setcards img { display: block; width: 100%; height: auto; border-radius: 24px; box-shadow: 0 16px 50px rgba(17,21,28,.10); }
+.mixmore { text-align: center; margin-top: 64px; } .mixnote { margin: 0; color: var(--ink2); font-size: 17px; } .mixmore .chips { margin-top: 14px; justify-content: center; }
 .mcap { margin-top: 14px; color: var(--ink2); font-size: 17px; min-height: 1.6em; }
 
 /* ---------- 5. sharing ---------- */
@@ -259,6 +263,7 @@ footer nav { display: flex; gap: 20px; }
   .cardgrid, .tiles, .shots3, .pgrid { grid-template-columns: 1fr; gap: 28px; }
   .cardsec, .statsec, .priv, .fontsec { padding: 110px 0; }
   .custom .chips, .custom .lead { display: none; }
+  .setcards { grid-template-columns: minmax(0, 320px); gap: 64px; margin-top: 80px; } .setcards b { font-size: 21px; } .mixmore { margin-top: 48px; }
   .mixsec { padding: 60px 0 100px; } .mixgrid { grid-template-columns: 1fr; grid-template-areas: "h" "p" "s"; row-gap: 22px; text-align: center; }
   .mixsec .phone { --w: min(220px, 56vw, 48svh / 2.086); } .mixhead .lead { margin-top: 10px; }
   .switches { margin: 0 auto; padding: 2px 18px; } .switches button { padding: 10px 0; font-size: 13px; } .switches b { font-size: 16px; }
@@ -456,9 +461,15 @@ footer nav { display: flex; gap: 20px; }
         <button type="button" role="switch" aria-checked="false" data-k="cal"><span><b>달력 일정</b>할부와 반복 내역, 결제일을 점으로</span><i></i></button>
         <button type="button" role="switch" aria-checked="false" data-k="budget"><span><b>예산</b>남은 예산과 오늘 더 써도 되는 돈</span><i></i></button>
       </div>
-      <p class="mixnote">통계, 카드, 자산 화면도 이렇게 골라요.</p>
-      <div class="chips"><span>지난달 비교</span><span>카드 실적 막대</span><span>그래프 위 숫자</span><span>분류 아이콘</span><span>탭 이름</span></div>
     </div>
+  </div>
+  <div class="wrap setcards">
+    <figure class="rv"><figcaption><b>미리보기를 보면서 골라요</b>켜고 끄면 어떻게 보일지 바로 보여 줘요.</figcaption><img src="/shots/set-items.webp" alt="미리보기 아래에서 요약 카드, 달력 일정, 수입 금액을 켜고 끄는 설정" width="780" height="1290" loading="lazy"></figure>
+    <figure class="rv"><figcaption><b>순서도 바꿔요</b>자주 보는 칸을 손으로 끌어 위로 올려요.</figcaption><img src="/shots/set-order.webp" alt="가계부 화면의 칸을 켜고 끄고 끌어서 순서를 바꾸는 설정" width="780" height="1052" loading="lazy"></figure>
+  </div>
+  <div class="wrap mixmore">
+    <p class="mixnote">통계, 카드, 자산 화면도 똑같이 골라요.</p>
+    <div class="chips"><span>지난달 비교</span><span>카드 실적 막대</span><span>그래프 위 숫자</span><span>분류 아이콘</span><span>탭 이름</span></div>
   </div>
 </section>
 
