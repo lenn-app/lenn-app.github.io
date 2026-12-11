@@ -46,6 +46,9 @@
   var URL = 'https://swlkhaodpesxzkgoiply.supabase.co/functions/v1/support-request';
   var f = document.getElementById('f'), msg = document.getElementById('msg'), btn = f.querySelector('button');
   var opened = Date.now();
+  // From the app: the device details come after the #.
+  var dev = /[#&]device=([^&]*)/.exec(location.hash);
+  if (dev) { try { f.device.value = decodeURIComponent(dev[1]).slice(0, 100); } catch (e) {} }
   if (/[?&]topic=delete(&|$)/.test(location.search)) {
     f.kind.value = 'account';
     f.body.value = '계정과 서버에 저장된 데이터를 지워 주세요.\n\n로그인 방법(Apple, Google, 카카오 중 하나): \n로그인에 쓰던 이메일: ';
