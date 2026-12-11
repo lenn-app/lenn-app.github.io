@@ -89,8 +89,10 @@ h1, h2, h3, p { margin: 0; }
 .hero h1 { font-size: clamp(48px, 9vw, 120px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02; }
 .hero h1 .g { background: linear-gradient(90deg, #1B64DA, #6A5CF0 45%, #F2789A); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero .lead { margin-top: 22px; }
-.hero .phone { position: absolute; left: 50%; top: 100vh; --w: min(320px, 72vw, 34vh); will-change: transform; }
-.scroll-hint { transition: opacity .3s; position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font-size: 13px; color: var(--ink3); white-space: nowrap; }
+.hero .phone { position: absolute; left: 50%; top: 80vh; top: 80svh; /* peeks in, so the page visibly goes on */ --w: min(320px, 72vw, 34vh); will-change: transform; }
+.scroll-hint { position: absolute; z-index: 2; top: calc(80vh - 62px); top: calc(80svh - 62px); /* svh: stays clear of the phone browser's bottom bar */ left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 99px; background: var(--brand); color: #fff; font: inherit; font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; box-shadow: 0 8px 24px rgba(27,100,218,.28); transition: opacity .3s; }
+.scroll-hint svg { animation: nudge 1.5s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(4px); } }
 
 /* ---------- 2. story (sticky phone + steps) ---------- */
 .story { height: 340vh; position: relative; background: var(--soft); }
@@ -247,7 +249,7 @@ footer nav { display: flex; gap: 20px; }
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .rv, .step, .layer { transition: none !important; }
-  .decor i { animation: none; }
+  .decor i, .scroll-hint svg { animation: none; }
   .rv { opacity: 1; transform: none; }
 }
 </style>
@@ -269,7 +271,7 @@ footer nav { display: flex; gap: 20px; }
     <div class="phone" id="heroPhone">
       <div class="screen"><img src="/shots/home.webp" alt="LENN 가계부의 달력 화면" width="780" height="1691"></div>
     </div>
-    <div class="scroll-hint" id="hint">아래로 스크롤해 보세요</div>
+    <button class="scroll-hint" id="hint" type="button">아래로 내려 보세요<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
   </div>
 </section>
 
@@ -568,9 +570,9 @@ function frame() {
   const ph = progress(S.hero);
   heroHead.style.transform = `translateY(${-ph * 120}px) scale(${1 - ph * 0.12})`;
   heroHead.style.opacity = 1 - clamp(ph * 1.6);
-  const rise = clamp(ph * 1.4), land = innerHeight - (innerHeight + 52 - heroPhone.offsetHeight) / 2 + 26;
+  const rise = clamp(ph * 1.4), land = heroPhone.offsetTop - (innerHeight + 52 - heroPhone.offsetHeight) / 2 + 26;
   heroPhone.style.transform = `translate(-50%, ${-rise * land}px) scale(${0.9 + rise * 0.1})`;
-  hint.style.opacity = ph > 0.03 ? 0 : 1;
+  hint.style.opacity = ph > 0.03 ? 0 : 1; hint.style.pointerEvents = ph > 0.03 ? 'none' : '';
   const dr = dark.getBoundingClientRect(); nav.classList.toggle('dark', dr.top < 52 && dr.bottom > 52);
 
   // story: one step per third
@@ -615,6 +617,7 @@ let ticking = false;
 const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { frame(); ticking = false; }); } };
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
+document.getElementById('hint').onclick = () => scrollTo({ top: innerHeight * 0.95, behavior: reduce ? 'auto' : 'smooth' });
 frame();
 </script>
 </body>
